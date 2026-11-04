@@ -1,0 +1,11 @@
+/home/discente/you VS code/RetroGames.Model/bin/Debug/net10.0/RetroGames.Model.deps.json
+/home/discente/you VS code/RetroGames.Model/bin/Debug/net10.0/RetroGames.Model.dll
+/home/discente/you VS code/RetroGames.Model/bin/Debug/net10.0/RetroGames.Model.pdb
+/home/discente/you VS code/RetroGames.Model/obj/Debug/net10.0/RetroGames.Model.GeneratedMSBuildEditorConfig.editorconfig
+/home/discente/you VS code/RetroGames.Model/obj/Debug/net10.0/RetroGames.Model.AssemblyInfoInputs.cache
+/home/discente/you VS code/RetroGames.Model/obj/Debug/net10.0/RetroGames.Model.AssemblyInfo.cs
+/home/discente/you VS code/RetroGames.Model/obj/Debug/net10.0/RetroGames.Model.csproj.CoreCompileInputs.cache
+/home/discente/you VS code/RetroGames.Model/obj/Debug/net10.0/RetroGames.Model.dll
+/home/discente/you VS code/RetroGames.Model/obj/Debug/net10.0/refint/RetroGames.Model.dll
+/home/discente/you VS code/RetroGames.Model/obj/Debug/net10.0/RetroGames.Model.pdb
+/home/discente/you VS code/RetroGames.Model/obj/Debug/net10.0/ref/RetroGames.Model.dll

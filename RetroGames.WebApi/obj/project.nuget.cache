@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "Cw+IAQ2GNAU=",
+  "success": true,
+  "projectFilePath": "/home/discente/you VS code/RetroGames.WebApi/RetroGames.WebApi.csproj",
+  "expectedPackageFiles": [
+    "/home/discente/.nuget/packages/microsoft.aspnetcore.openapi/10.0.14/microsoft.aspnetcore.openapi.10.0.14.nupkg.sha512",
+    "/home/discente/.nuget/packages/microsoft.openapi/2.12.2/microsoft.openapi.2.12.2.nupkg.sha512"
+  ],
+  "logs": []
+}
