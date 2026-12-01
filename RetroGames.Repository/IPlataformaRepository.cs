@@ -11,6 +11,6 @@ public interface IPlataformaRepository
     Task<bool> ExisteComNomeAsync(string nome, int? idIgnorado = null);
     Task<bool> PossuiJogosAsync(int idPlataforma);
     Task<int> InserirAsync(Plataforma plataforma);
-    Task<void> AlterarAsync(Plataforma plataforma);
-    Task<void> ExcluirAsync(int id);
+    Task AlterarAsync(Plataforma plataforma);
+    Task ExcluirAsync(int id);
 }

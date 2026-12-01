@@ -13,3 +13,19 @@
 /home/discente/you VS code/RetroGames.Repository/bin/Debug/net10.0/RetroGames.Model.pdb
 /home/discente/you VS code/RetroGames.Repository/obj/Debug/net10.0/RetroGames.Repository.csproj.AssemblyReference.cache
 /home/discente/you VS code/RetroGames.Repository/obj/Debug/net10.0/RetroGam.44CDA63C.Up2Date
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/obj/Debug/net10.0/RetroGames.Repository.csproj.AssemblyReference.cache
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/obj/Debug/net10.0/RetroGames.Repository.GeneratedMSBuildEditorConfig.editorconfig
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/obj/Debug/net10.0/RetroGames.Repository.AssemblyInfoInputs.cache
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/obj/Debug/net10.0/RetroGames.Repository.AssemblyInfo.cs
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/obj/Debug/net10.0/RetroGames.Repository.csproj.CoreCompileInputs.cache
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/obj/Debug/net10.0/RetroGames.Repository.sourcelink.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/obj/Debug/net10.0/RetroGames.Repository.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/obj/Debug/net10.0/refint/RetroGames.Repository.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/obj/Debug/net10.0/RetroGames.Repository.pdb
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/bin/Debug/net10.0/RetroGames.Repository.deps.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/bin/Debug/net10.0/RetroGames.Repository.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/bin/Debug/net10.0/RetroGames.Repository.pdb
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/bin/Debug/net10.0/RetroGames.Model.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/bin/Debug/net10.0/RetroGames.Model.pdb
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/obj/Debug/net10.0/RetroGam.44CDA63C.Up2Date
+/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/obj/Debug/net10.0/ref/RetroGames.Repository.dll

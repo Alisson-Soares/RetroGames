@@ -37,6 +37,14 @@
           }
         }
       },
+      "MySqlConnector/2.6.2": {
+        "runtime": {
+          "lib/net10.0/MySqlConnector.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.6.2.0"
+          }
+        }
+      },
       "RetroGames.Model/1.0.0": {
         "runtime": {
           "RetroGames.Model.dll": {
@@ -47,6 +55,7 @@
       },
       "RetroGames.Repository/1.0.0": {
         "dependencies": {
+          "MySqlConnector": "2.6.2",
           "RetroGames.Model": "1.0.0"
         },
         "runtime": {
@@ -98,6 +107,13 @@
       "sha512": "sha512-ZkT7qiJe0Kj0+DTZOZo+xrDy1kNmdsWFQVPIQLNx9ZJ0T9cB2LG7r+Bi60so8/+yg1nkS7QCPadrzsTG4VPKrA==",
       "path": "microsoft.openapi/2.12.2",
       "hashPath": "microsoft.openapi.2.12.2.nupkg.sha512"
+    },
+    "MySqlConnector/2.6.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-dlTc/tsBa42szdvpj4nrHvQVUb0gsMwR9HT6J0Zz2OSqfP0CdYlGw+qQPqCpbnO97idfvclSjKYtM6y5QaBQaQ==",
+      "path": "mysqlconnector/2.6.2",
+      "hashPath": "mysqlconnector.2.6.2.nupkg.sha512"
     },
     "RetroGames.Model/1.0.0": {
       "type": "project",

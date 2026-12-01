@@ -1,26 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "/home/discente/you VS code/RetroGames.WebApi/RetroGames.WebApi.csproj": {}
+    "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/RetroGames.WebApi.csproj": {}
   },
   "projects": {
-    "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj": {
+    "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj",
+        "projectUniqueName": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj",
         "projectName": "RetroGames.Model",
-        "projectPath": "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj",
-        "packagesPath": "/home/discente/.nuget/packages/",
-        "outputPath": "/home/discente/you VS code/RetroGames.Model/obj/",
+        "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj",
+        "packagesPath": "/home/tarben/.nuget/packages/",
+        "outputPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/discente/.nuget/NuGet/NuGet.Config"
+          "/home/tarben/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -60,7 +59,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/var/snap/dotnet/common/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -338,31 +337,30 @@
         }
       }
     },
-    "/home/discente/you VS code/RetroGames.Repository/RetroGames.Repository.csproj": {
+    "/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/RetroGames.Repository.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/discente/you VS code/RetroGames.Repository/RetroGames.Repository.csproj",
+        "projectUniqueName": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/RetroGames.Repository.csproj",
         "projectName": "RetroGames.Repository",
-        "projectPath": "/home/discente/you VS code/RetroGames.Repository/RetroGames.Repository.csproj",
-        "packagesPath": "/home/discente/.nuget/packages/",
-        "outputPath": "/home/discente/you VS code/RetroGames.Repository/obj/",
+        "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/RetroGames.Repository.csproj",
+        "packagesPath": "/home/tarben/.nuget/packages/",
+        "outputPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/discente/.nuget/NuGet/NuGet.Config"
+          "/home/tarben/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj": {
-                "projectPath": "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj"
+              "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj": {
+                "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj"
               }
             }
           }
@@ -382,6 +380,12 @@
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
+          "dependencies": {
+            "MySqlConnector": {
+              "target": "Package",
+              "version": "[2.6.2, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -398,7 +402,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/var/snap/dotnet/common/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -676,37 +680,36 @@
         }
       }
     },
-    "/home/discente/you VS code/RetroGames.Services/RetroGames.Services.csproj": {
+    "/home/tarben/IdeaProjects/RetroGames/RetroGames.Services/RetroGames.Services.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/discente/you VS code/RetroGames.Services/RetroGames.Services.csproj",
+        "projectUniqueName": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Services/RetroGames.Services.csproj",
         "projectName": "RetroGames.Services",
-        "projectPath": "/home/discente/you VS code/RetroGames.Services/RetroGames.Services.csproj",
-        "packagesPath": "/home/discente/.nuget/packages/",
-        "outputPath": "/home/discente/you VS code/RetroGames.Services/obj/",
+        "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Services/RetroGames.Services.csproj",
+        "packagesPath": "/home/tarben/.nuget/packages/",
+        "outputPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Services/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/discente/.nuget/NuGet/NuGet.Config"
+          "/home/tarben/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj": {
-                "projectPath": "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj"
+              "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj": {
+                "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj"
               },
-              "/home/discente/you VS code/RetroGames.Repository/RetroGames.Repository.csproj": {
-                "projectPath": "/home/discente/you VS code/RetroGames.Repository/RetroGames.Repository.csproj"
+              "/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/RetroGames.Repository.csproj": {
+                "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/RetroGames.Repository.csproj"
               },
-              "/home/discente/you VS code/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj": {
-                "projectPath": "/home/discente/you VS code/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj"
+              "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj": {
+                "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj"
               }
             }
           }
@@ -742,7 +745,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/var/snap/dotnet/common/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -1020,23 +1023,22 @@
         }
       }
     },
-    "/home/discente/you VS code/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj": {
+    "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/discente/you VS code/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj",
+        "projectUniqueName": "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj",
         "projectName": "RetroGames.WebApi.ApiModels",
-        "projectPath": "/home/discente/you VS code/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj",
-        "packagesPath": "/home/discente/.nuget/packages/",
-        "outputPath": "/home/discente/you VS code/RetroGames.WebApi.ApiModels/obj/",
+        "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj",
+        "packagesPath": "/home/tarben/.nuget/packages/",
+        "outputPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/discente/.nuget/NuGet/NuGet.Config"
+          "/home/tarben/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -1076,7 +1078,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/var/snap/dotnet/common/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -1354,40 +1356,39 @@
         }
       }
     },
-    "/home/discente/you VS code/RetroGames.WebApi/RetroGames.WebApi.csproj": {
+    "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/RetroGames.WebApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/discente/you VS code/RetroGames.WebApi/RetroGames.WebApi.csproj",
+        "projectUniqueName": "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/RetroGames.WebApi.csproj",
         "projectName": "RetroGames.WebApi",
-        "projectPath": "/home/discente/you VS code/RetroGames.WebApi/RetroGames.WebApi.csproj",
-        "packagesPath": "/home/discente/.nuget/packages/",
-        "outputPath": "/home/discente/you VS code/RetroGames.WebApi/obj/",
+        "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/RetroGames.WebApi.csproj",
+        "packagesPath": "/home/tarben/.nuget/packages/",
+        "outputPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/discente/.nuget/NuGet/NuGet.Config"
+          "/home/tarben/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj": {
-                "projectPath": "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj"
+              "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj": {
+                "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj"
               },
-              "/home/discente/you VS code/RetroGames.Repository/RetroGames.Repository.csproj": {
-                "projectPath": "/home/discente/you VS code/RetroGames.Repository/RetroGames.Repository.csproj"
+              "/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/RetroGames.Repository.csproj": {
+                "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Repository/RetroGames.Repository.csproj"
               },
-              "/home/discente/you VS code/RetroGames.Services/RetroGames.Services.csproj": {
-                "projectPath": "/home/discente/you VS code/RetroGames.Services/RetroGames.Services.csproj"
+              "/home/tarben/IdeaProjects/RetroGames/RetroGames.Services/RetroGames.Services.csproj": {
+                "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Services/RetroGames.Services.csproj"
               },
-              "/home/discente/you VS code/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj": {
-                "projectPath": "/home/discente/you VS code/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj"
+              "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj": {
+                "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/RetroGames.WebApi.ApiModels.csproj"
               }
             }
           }
@@ -1432,7 +1433,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/var/snap/dotnet/common/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

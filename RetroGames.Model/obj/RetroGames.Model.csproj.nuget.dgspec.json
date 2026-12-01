@@ -1,26 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj": {}
+    "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj": {}
   },
   "projects": {
-    "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj": {
+    "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj",
+        "projectUniqueName": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj",
         "projectName": "RetroGames.Model",
-        "projectPath": "/home/discente/you VS code/RetroGames.Model/RetroGames.Model.csproj",
-        "packagesPath": "/home/discente/.nuget/packages/",
-        "outputPath": "/home/discente/you VS code/RetroGames.Model/obj/",
+        "projectPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/RetroGames.Model.csproj",
+        "packagesPath": "/home/tarben/.nuget/packages/",
+        "outputPath": "/home/tarben/IdeaProjects/RetroGames/RetroGames.Model/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/discente/.nuget/NuGet/NuGet.Config"
+          "/home/tarben/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -60,7 +59,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/var/snap/dotnet/common/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

@@ -39,3 +39,46 @@
 /home/discente/you VS code/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.Repository.pdb
 /home/discente/you VS code/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.Services.pdb
 /home/discente/you VS code/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.WebApi.ApiModels.pdb
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/RetroGames.WebApi.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/refint/RetroGames.WebApi.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/RetroGames.WebApi.pdb
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/appsettings.Development.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/appsettings.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.WebApi.staticwebassets.endpoints.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.WebApi
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.WebApi.deps.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.WebApi.runtimeconfig.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.WebApi.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.WebApi.pdb
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/Microsoft.AspNetCore.OpenApi.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/Microsoft.OpenApi.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/MySqlConnector.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.Model.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.Repository.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.Services.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.WebApi.ApiModels.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.Model.pdb
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.Repository.pdb
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.Services.pdb
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/bin/Debug/net10.0/RetroGames.WebApi.ApiModels.pdb
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/RetroGames.WebApi.csproj.AssemblyReference.cache
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/rpswa.dswa.cache.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/RetroGames.WebApi.GeneratedMSBuildEditorConfig.editorconfig
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/RetroGames.WebApi.AssemblyInfoInputs.cache
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/RetroGames.WebApi.AssemblyInfo.cs
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/RetroGames.WebApi.csproj.CoreCompileInputs.cache
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/RetroGames.WebApi.MvcApplicationPartsAssemblyInfo.cs
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/RetroGames.WebApi.MvcApplicationPartsAssemblyInfo.cache
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/RetroGames.WebApi.sourcelink.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/rjimswa.dswa.cache.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/scopedcss/bundle/RetroGames.WebApi.styles.css
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/staticwebassets.build.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/staticwebassets.build.json.cache
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/staticwebassets.development.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/staticwebassets.build.endpoints.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/swae.build.ex.cache
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/RetroGam.C72478EC.Up2Date
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/RetroGames.WebApi.genruntimeconfig.cache
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi/obj/Debug/net10.0/ref/RetroGames.WebApi.dll

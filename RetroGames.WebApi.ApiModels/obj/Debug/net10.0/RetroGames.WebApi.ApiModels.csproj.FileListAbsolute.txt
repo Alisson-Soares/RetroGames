@@ -9,3 +9,15 @@
 /home/discente/you VS code/RetroGames.WebApi.ApiModels/obj/Debug/net10.0/refint/RetroGames.WebApi.ApiModels.dll
 /home/discente/you VS code/RetroGames.WebApi.ApiModels/obj/Debug/net10.0/RetroGames.WebApi.ApiModels.pdb
 /home/discente/you VS code/RetroGames.WebApi.ApiModels/obj/Debug/net10.0/ref/RetroGames.WebApi.ApiModels.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/bin/Debug/net10.0/RetroGames.WebApi.ApiModels.deps.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/bin/Debug/net10.0/RetroGames.WebApi.ApiModels.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/bin/Debug/net10.0/RetroGames.WebApi.ApiModels.pdb
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/obj/Debug/net10.0/RetroGames.WebApi.ApiModels.GeneratedMSBuildEditorConfig.editorconfig
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/obj/Debug/net10.0/RetroGames.WebApi.ApiModels.AssemblyInfoInputs.cache
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/obj/Debug/net10.0/RetroGames.WebApi.ApiModels.AssemblyInfo.cs
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/obj/Debug/net10.0/RetroGames.WebApi.ApiModels.csproj.CoreCompileInputs.cache
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/obj/Debug/net10.0/RetroGames.WebApi.ApiModels.sourcelink.json
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/obj/Debug/net10.0/RetroGames.WebApi.ApiModels.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/obj/Debug/net10.0/refint/RetroGames.WebApi.ApiModels.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/obj/Debug/net10.0/RetroGames.WebApi.ApiModels.pdb
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.ApiModels/obj/Debug/net10.0/ref/RetroGames.WebApi.ApiModels.dll
