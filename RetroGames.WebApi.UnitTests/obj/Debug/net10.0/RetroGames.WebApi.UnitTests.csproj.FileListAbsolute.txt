@@ -230,3 +230,11 @@
 /home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.UnitTests/obj/Debug/net10.0/RetroGam.775A34C7.Up2Date
 /home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.UnitTests/obj/Debug/net10.0/RetroGames.WebApi.UnitTests.genruntimeconfig.cache
 /home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.UnitTests/obj/Debug/net10.0/ref/RetroGames.WebApi.UnitTests.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.UnitTests/bin/Debug/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.UnitTests/bin/Debug/net10.0/Microsoft.IdentityModel.Abstractions.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.UnitTests/bin/Debug/net10.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.UnitTests/bin/Debug/net10.0/Microsoft.IdentityModel.Logging.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.UnitTests/bin/Debug/net10.0/Microsoft.IdentityModel.Protocols.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.UnitTests/bin/Debug/net10.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.UnitTests/bin/Debug/net10.0/Microsoft.IdentityModel.Tokens.dll
+/home/tarben/IdeaProjects/RetroGames/RetroGames.WebApi.UnitTests/bin/Debug/net10.0/System.IdentityModel.Tokens.Jwt.dll
