@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RetroGames.WebApi.ApiModels")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4a16785f78dbe724ea5578ee51a23dddfccadb4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d380013e2d1f8f776ba5667e47e1fc0036d14df0")]
 [assembly: System.Reflection.AssemblyProductAttribute("RetroGames.WebApi.ApiModels")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RetroGames.WebApi.ApiModels")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
