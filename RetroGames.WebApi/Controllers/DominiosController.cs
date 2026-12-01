@@ -17,6 +17,21 @@ public class DominiosController : ControllerBase
         _repositorio = repositorio;
     }
 
+    [HttpGet("plataformas")]
+    public async Task<IActionResult> ListarPlataformas()
+    {
+        var plataformas = await _repositorio.Plataforma.ListarAsync();
+        var resposta = plataformas.Select(p => new PlataformaResponse
+        {
+            Id = p.Id,
+            Nome = p.Nome,
+            Fabricante = p.Fabricante,
+            AnoLancamento = p.AnoLancamento
+        }).ToList();
+
+        return Ok(resposta);
+    }
+
     [HttpGet("generos")]
     public async Task<IActionResult> ListarGeneros()
     {
