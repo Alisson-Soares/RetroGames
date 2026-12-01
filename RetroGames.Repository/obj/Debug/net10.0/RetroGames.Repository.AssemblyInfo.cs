@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RetroGames.Repository")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e43c972857dc5deb8c83be98138e67fa3b4d18c7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8026bdf67a332fa7a6eddb8b05183ffbcfccf52e")]
 [assembly: System.Reflection.AssemblyProductAttribute("RetroGames.Repository")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RetroGames.Repository")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
