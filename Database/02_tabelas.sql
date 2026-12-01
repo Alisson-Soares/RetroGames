@@ -1,10 +1,10 @@
 USE retrogames;
 
 -- 1 e 2. Condições e Perfis (chaves fixas)
-INSERT INTO tb_condicao_jogo (co_condicao_jogo, ds_condicao_jogo) VALUES 
+INSERT INTO tb_condicao_jogo (co_condicao_jogo, ds_condicao_jogo) VALUES
 (1, 'Novo'), (2, 'Usado'), (3, 'Recondicionado');
 
-INSERT INTO tb_perfil (co_perfil, ds_perfil) VALUES 
+INSERT INTO tb_perfil (co_perfil, ds_perfil) VALUES
 (1, 'Administrador'), (2, 'Cliente');
 
 -- 3. Plataformas (7 plataformas reais)
@@ -67,4 +67,3 @@ INSERT INTO tb_jogo_genero (co_jogo, co_genero) VALUES
 (18, 4),        -- DKC: Plataforma
 (19, 6),        -- GT: Corrida
 (20, 5)         -- Smash Bros: Luta
-[cite: 23];

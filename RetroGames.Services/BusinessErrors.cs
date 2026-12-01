@@ -2,6 +2,7 @@ namespace RetroGames.Services;
 
 public static class BusinessErrors
 {
+    public const string JogoNomeObrigatorio = "JOGO_NOME_OBRIGATORIO";
     public const string JogoInexistente = "JOGO_INEXISTENTE";
     public const string JogoJaInativo = "JOGO_JA_INATIVO";
     public const string JogoPrecoInvalido = "JOGO_PRECO_INVALIDO";
