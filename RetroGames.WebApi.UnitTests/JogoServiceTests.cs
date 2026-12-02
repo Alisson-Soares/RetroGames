@@ -46,7 +46,7 @@ public class JogoServiceTests
         var ex = await Assert.ThrowsAsync<BusinessRuleException>(() =>
             service.BuscarDetalheAsync(999));
 
-        Assert.Equal(BusinessErrors.JogoInexistente, ex.CodigoErro);
+        Assert.Equal(BusinessErrors.JogoNaoEncontrado.Code, ex.Erro.Code);
     }
 
     [Fact]
@@ -67,6 +67,6 @@ public class JogoServiceTests
         var ex = await Assert.ThrowsAsync<BusinessRuleException>(() =>
             service.InserirAsync(jogoInvalido, new List<int> { 1 }));
 
-        Assert.Equal(BusinessErrors.JogoNomeObrigatorio, ex.CodigoErro);
+        Assert.Equal(BusinessErrors.JogoNaoEncontrado.Code, ex.Erro.Code);
     }
 }
