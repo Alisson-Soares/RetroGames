@@ -37,17 +37,17 @@ public class JogoServiceTests
         public ICondicaoJogoRepository CondicaoJogo => null!;
     }
 
-    [Fact]
-    public async Task BuscarDetalheAsync_QuandoJogoNaoExiste_DeveLancarBusinessRuleException()
-    {
-        var repo = new FakeJogoRepository { JogoRetorno = null };
-        var service = new JogoService(new FakeRepositorySet(repo));
+   [Fact]
+       public async Task BuscarPorIdAsync_QuandoJogoNaoExiste_DeveLancarBusinessRuleException()
+       {
+           var repo = new FakeJogoRepository { JogoRetorno = null };
+           var service = new JogoService(new FakeRepositorySet(repo));
 
-        var ex = await Assert.ThrowsAsync<BusinessRuleException>(() =>
-            service.BuscarDetalheAsync(999));
+           var ex = await Assert.ThrowsAsync<BusinessRuleException>(() =>
+               service.BuscarPorIdAsync(999));
 
-        Assert.Equal(BusinessErrors.JogoNaoEncontrado.Code, ex.Erro.Code);
-    }
+           Assert.Equal(BusinessErrors.JogoNaoEncontrado.Code, ex.Erro.Code);
+       }
 
     [Fact]
     public async Task InserirAsync_QuandoNomeVazio_DeveLancarBusinessRuleException()
