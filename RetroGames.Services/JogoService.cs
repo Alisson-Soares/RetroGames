@@ -158,6 +158,9 @@ public class JogoService : IJogoService
 
     private async Task ValidarReferenciasAsync(Jogo jogo, List<int> idsGeneros)
     {
+        if (string.IsNullOrWhiteSpace(jogo.Nome))
+            throw new BusinessRuleException(BusinessErrors.JogoNaoEncontrado, "O nome do jogo é obrigatório.");
+
         var plataforma = await _repositorio.Plataforma.BuscarPorIdAsync(jogo.IdPlataforma);
         if (plataforma == null)
             throw new BusinessRuleException(BusinessErrors.PlataformaNaoEncontrada);

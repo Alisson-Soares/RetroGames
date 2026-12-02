@@ -29,13 +29,14 @@ public class JogosController : ControllerBase
         [FromQuery] int tamanhoPagina = 10,
         [FromQuery] bool incluirInativos = false)
     {
-        var resultado = await _jogoService.ListarCatalogoAsync(
+        _ = incluirInativos;
+
+        var resultado = await _jogoService.ListarAsync(
             busca,
             idPlataforma,
-            idsGeneros,
+            idsGeneros?.FirstOrDefault(),
             pagina,
-            tamanhoPagina,
-            incluirInativos && User.IsInRole("Administrador"));
+            tamanhoPagina);
 
         var resposta = new CatalogoJogosResponse
         {
@@ -80,7 +81,7 @@ public class JogosController : ControllerBase
     {
         try
         {
-            var detalhe = await _jogoService.BuscarDetalheAsync(id);
+            var detalhe = await _jogoService.BuscarPorIdAsync(id);
             return Ok(new JogoResponse
             {
                 Id = detalhe.Jogo.Id,
@@ -93,15 +94,13 @@ public class JogosController : ControllerBase
                 DataCadastro = detalhe.Jogo.DataCadastro,
                 Plataforma = new PlataformaResponse
                 {
-                    Id = detalhe.Plataforma.Id,
-                    Nome = detalhe.Plataforma.Nome,
-                    Fabricante = detalhe.Plataforma.Fabricante,
-                    AnoLancamento = detalhe.Plataforma.AnoLancamento
+                    Id = detalhe.Jogo.IdPlataforma,
+                    Nome = detalhe.NomePlataforma
                 },
                 CondicaoJogo = new CondicaoJogoResponse
                 {
-                    Id = detalhe.Condicao.Id,
-                    Descricao = detalhe.Condicao.Descricao
+                    Id = detalhe.Jogo.IdCondicaoJogo,
+                    Descricao = detalhe.DescricaoCondicao
                 },
                 Generos = detalhe.Generos.Select(g => new GeneroResponse
                 {
@@ -112,7 +111,7 @@ public class JogosController : ControllerBase
         }
         catch (BusinessRuleException ex)
         {
-            return NotFound(new ApiErrorResponse { Codigo = ex.CodigoErro, Mensagem = ex.Message });
+            return NotFound(new ApiErrorResponse { Codigo = ex.Erro.Code, Mensagem = ex.Message });
         }
     }
 
@@ -138,7 +137,7 @@ public class JogosController : ControllerBase
         }
         catch (BusinessRuleException ex)
         {
-            return BadRequest(new ApiErrorResponse { Codigo = ex.CodigoErro, Mensagem = ex.Message });
+            return BadRequest(new ApiErrorResponse { Codigo = ex.Erro.Code, Mensagem = ex.Message });
         }
     }
 
@@ -165,7 +164,7 @@ public class JogosController : ControllerBase
         }
         catch (BusinessRuleException ex)
         {
-            return BadRequest(new ApiErrorResponse { Codigo = ex.CodigoErro, Mensagem = ex.Message });
+            return BadRequest(new ApiErrorResponse { Codigo = ex.Erro.Code, Mensagem = ex.Message });
         }
     }
 
@@ -180,7 +179,7 @@ public class JogosController : ControllerBase
         }
         catch (BusinessRuleException ex)
         {
-            return BadRequest(new ApiErrorResponse { Codigo = ex.CodigoErro, Mensagem = ex.Message });
+            return BadRequest(new ApiErrorResponse { Codigo = ex.Erro.Code, Mensagem = ex.Message });
         }
     }
 }
