@@ -1,0 +1,66 @@
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using RetroGames.Services;
+using RetroGames.WebApi.ApiModels;
+
+namespace RetroGames.WebApi.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class JogoController : ControllerBase
+{
+    private readonly IJogoService _jogoService;
+
+    public JogoController(IJogoService jogoService)
+    {
+        _jogoService = jogoService;
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<RetroGamesResponseApiModel<PaginaResponseApiModel<ListarJogoResponseApiModel>>>> Listar(
+        [FromQuery] ListarJogoRequestApiModel request)
+    {
+        var pagina = request.Pagina < 1 ? 1 : request.Pagina;
+        var tamanhoPagina = request.TamanhoPagina < 1 ? 12 : request.TamanhoPagina;
+
+        var resultado = await _jogoService.ListarAsync(
+            request.Busca,
+            request.IdPlataforma,
+            request.IdsGeneros?.FirstOrDefault(),
+            pagina,
+            tamanhoPagina);
+
+        var totalPaginas = resultado.Total == 0
+            ? 0
+            : (int)Math.Ceiling((double)resultado.Total / tamanhoPagina);
+
+        var paginaResponse = new PaginaResponseApiModel<ListarJogoResponseApiModel>
+        {
+            Itens = resultado.Itens.Select(item => item.ParaListarResponse()).ToList(),
+            Pagina = pagina,
+            TamanhoPagina = tamanhoPagina,
+            TotalItens = resultado.Total,
+            TotalPaginas = totalPaginas
+        };
+
+        return Ok(new RetroGamesResponseApiModel<PaginaResponseApiModel<ListarJogoResponseApiModel>>
+        {
+            ResponseCode = ResponseCodes.SUCESSO,
+            Data = paginaResponse
+        });
+    }
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>>> ListarPorId(int id)
+    {
+        var detalhe = await _jogoService.BuscarPorIdAsync(id);
+
+        return Ok(new RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>
+        {
+            ResponseCode = ResponseCodes.SUCESSO,
+            Data = detalhe.ParaDetalheResponse()
+        });
+    }
+}

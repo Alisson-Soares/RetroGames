@@ -7,8 +7,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
-using RetroGames.Repository;
-using RetroGames.Services;
+using RetroGames.WebApi.Configuration;
+using RetroGames.WebApi.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,13 +39,11 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
     ?? Environment.GetEnvironmentVariable("ConnectionStrings__Default")
     ?? throw new InvalidOperationException("ConnectionStrings:Default não configurada.");
 
-builder.Services.AddSingleton(new RepositoryConfig
-{
-    ConnectionString = connectionString
-});
+builder.Services.AddRepositorios(connectionString);
+builder.Services.AddServicosDeNegocio();
 
-builder.Services.AddScoped<IRepositorySet, RepositorySet>();
-builder.Services.AddScoped<IJogoService, JogoService>();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 var jwtSecret = builder.Configuration["Jwt:Key"]
     ?? Environment.GetEnvironmentVariable("Jwt__Key")
@@ -80,6 +78,8 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
