@@ -4,11 +4,11 @@ namespace RetroGames.Services;
 
 public class BusinessRuleException : Exception
 {
-    public string CodigoErro { get; }
+    public BusinessError Erro { get; }
 
-    public BusinessRuleException(string codigoErro, string? mensagem = null)
-        : base(mensagem ?? codigoErro)
+    public BusinessRuleException(BusinessError erro, string? mensagemPersonalizada = null)
+        : base(mensagemPersonalizada ?? erro.Message)
     {
-        CodigoErro = codigoErro;
+        Erro = erro;
     }
 }
