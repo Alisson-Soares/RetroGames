@@ -1,10 +1,5 @@
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5280";
 
-function authHeaders() {
-  const token = localStorage.getItem("retrogames_token");
-  return token ? { Authorization: `Bearer ${token}` } : {};
-}
-
 async function extrairData(res, mensagemPadrao) {
   const json = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -23,19 +18,28 @@ export async function loginAdmin(email, senha) {
     body: JSON.stringify({ email, senha }),
   });
 
-  const data = await extrairData(res, "Falha na autenticação.");
-  if (data?.token) {
-    localStorage.setItem("retrogames_token", data.token);
+  return extrairData(res, "Falha na autenticação.");
+}
+
+export async function logoutAdmin() {
+  const res = await fetch(`${API_URL}/api/Autenticacao/logout`, {
+    method: "POST",
+    credentials: "include",
+  });
+
+  return extrairData(res, "Erro ao encerrar sessão.");
+}
+
+export async function obterSessaoAtual() {
+  const res = await fetch(`${API_URL}/api/Autenticacao/me`, {
+    credentials: "include",
+  });
+
+  if (res.status === 401) {
+    return null;
   }
-  return data;
-}
 
-export function logoutAdmin() {
-  localStorage.removeItem("retrogames_token");
-}
-
-export function obterTokenSalvo() {
-  return localStorage.getItem("retrogames_token");
+  return extrairData(res, "Erro ao verificar sessão.");
 }
 
 export async function listarJogos({
@@ -56,7 +60,6 @@ export async function listarJogos({
 
   const res = await fetch(`${API_URL}/api/Jogo?${params.toString()}`, {
     credentials: "include",
-    headers: authHeaders(),
   });
 
   return extrairData(res, "Erro ao carregar o catálogo de jogos.");
@@ -65,7 +68,6 @@ export async function listarJogos({
 export async function buscarDetalheJogo(id) {
   const res = await fetch(`${API_URL}/api/Jogo/${id}`, {
     credentials: "include",
-    headers: authHeaders(),
   });
 
   return extrairData(res, "Erro ao consultar detalhe do jogo.");
@@ -74,19 +76,24 @@ export async function buscarDetalheJogo(id) {
 export async function listarPlataformas() {
   const res = await fetch(`${API_URL}/api/Plataforma`, {
     credentials: "include",
-    headers: authHeaders(),
   });
 
   return extrairData(res, "Erro ao carregar plataformas.");
 }
 
 export async function listarGeneros() {
-  const res = await fetch(`${API_URL}/api/generos`);
+  const res = await fetch(`${API_URL}/api/generos`, {
+    credentials: "include",
+  });
+
   return extrairData(res, "Erro ao carregar gêneros.");
 }
 
 export async function listarCondicoesJogo() {
-  const res = await fetch(`${API_URL}/api/condicoes-jogo`);
+  const res = await fetch(`${API_URL}/api/condicoes-jogo`, {
+    credentials: "include",
+  });
+
   return extrairData(res, "Erro ao carregar condições de jogo.");
 }
 
@@ -94,10 +101,7 @@ export async function criarJogo(payload) {
   const res = await fetch(`${API_URL}/api/Jogo`, {
     method: "POST",
     credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      ...authHeaders(),
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
 
@@ -108,10 +112,7 @@ export async function alterarJogo(id, payload) {
   const res = await fetch(`${API_URL}/api/Jogo/${id}`, {
     method: "PUT",
     credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      ...authHeaders(),
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
 
@@ -122,7 +123,6 @@ export async function desativarJogo(id) {
   const res = await fetch(`${API_URL}/api/Jogo/${id}`, {
     method: "DELETE",
     credentials: "include",
-    headers: authHeaders(),
   });
 
   return extrairData(res, "Erro ao desativar jogo.");

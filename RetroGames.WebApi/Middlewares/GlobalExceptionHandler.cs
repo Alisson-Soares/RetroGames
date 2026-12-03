@@ -45,13 +45,15 @@ public class GlobalExceptionHandler : IExceptionHandler
         httpContext.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
         httpContext.Response.ContentType = "application/json";
 
-        var genericPayload = new RetroGamesResponseApiModel
+        var envelope = new RetroGamesResponseApiModel<object?>
         {
-            ResponseCode = ResponseCodes.ERRO,
-            ErrorMessage = "Ocorreu um erro interno inesperado ao processar a solicitação."
+            ResponseCode = ResponseCodes.ERRO_SISTEMA,
+            ErrorMessage = "Ocorreu um erro interno inesperado no servidor.",
+            Data = null
         };
 
-        await httpContext.Response.WriteAsJsonAsync(genericPayload, cancellationToken);
+        httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        await httpContext.Response.WriteAsJsonAsync(envelope, cancellationToken);
         return true;
     }
 }

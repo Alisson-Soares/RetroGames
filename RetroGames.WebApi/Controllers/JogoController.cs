@@ -1,7 +1,9 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RetroGames.Model.Constantes;
 using RetroGames.Services;
 using RetroGames.WebApi.ApiModels;
 
@@ -65,6 +67,7 @@ public class JogoController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = Perfis.Administrador)]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>>> Inserir(
         InserirJogoRequestApiModel request)
     {
@@ -82,6 +85,7 @@ public class JogoController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Roles = Perfis.Administrador)]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>>> Alterar(
         int id,
         AlterarJogoRequestApiModel request)
@@ -98,6 +102,7 @@ public class JogoController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = Perfis.Administrador)]
     public async Task<ActionResult<RetroGamesResponseApiModel<object>>> Excluir(int id)
     {
         await _jogoService.DesativarAsync(id);

@@ -2,22 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using FluentValidation;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.IdentityModel.Tokens;
+using RetroGames.Model.Model;
+using RetroGames.Repository;
+using RetroGames.Services;
 using RetroGames.WebApi;
 using RetroGames.WebApi.ApiModels;
 using RetroGames.WebApi.Configuration;
 using RetroGames.WebApi.Middlewares;
-using Microsoft.AspNetCore.Identity;
-using RetroGames.Model.Model;
-using RetroGames.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -55,24 +53,7 @@ builder.Services.AddScoped<IAutenticacaoService, AutenticacaoService>();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
-var jwtSecret = builder.Configuration["Jwt:Key"]
-    ?? Environment.GetEnvironmentVariable("Jwt__Key")
-    ?? "ChaveSuperSecretaRetroGamesDesenvolvimento2026!";
-
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuerSigningKey = true,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret)),
-            ValidateIssuer = false,
-            ValidateAudience = false,
-            ValidateLifetime = true
-        };
-    });
-
-builder.Services.AddAuthorization();
+builder.Services.AddAutenticacaoCookie();
 
 builder.Services.AddCors(options =>
 {
