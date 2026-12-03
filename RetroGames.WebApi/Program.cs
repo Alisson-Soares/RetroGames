@@ -1,12 +1,18 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
+using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
+using RetroGames.WebApi;
+using RetroGames.WebApi.ApiModels;
 using RetroGames.WebApi.Configuration;
 using RetroGames.WebApi.Middlewares;
 
@@ -74,7 +80,36 @@ builder.Services.AddCors(options =>
     });
 });
 
-builder.Services.AddControllers();
+builder.Services.AddValidatorsFromAssemblyContaining<Program>();
+
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<FluentValidationFilter>();
+})
+.ConfigureApiBehaviorOptions(options =>
+{
+    options.InvalidModelStateResponseFactory = context =>
+    {
+        var errosPorCampo = context.ModelState
+            .Where(e => e.Value?.Errors.Count > 0)
+            .ToDictionary(
+                kvp => string.IsNullOrWhiteSpace(kvp.Key) ? "body" : kvp.Key,
+                kvp => kvp.Value!.Errors
+                    .Select(err => string.IsNullOrWhiteSpace(err.ErrorMessage) ? "Valor inválido." : err.ErrorMessage)
+                    .ToList()
+            );
+
+        var envelope = new RetroGamesResponseApiModel<Dictionary<string, List<string>>>
+        {
+            ResponseCode = ResponseCodes.ERRO_VALIDACAO, // 3
+            ErrorMessage = "Dados de entrada inválidos ou malformados.",
+            Data = errosPorCampo
+        };
+
+        return new BadRequestObjectResult(envelope);
+    };
+});
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
