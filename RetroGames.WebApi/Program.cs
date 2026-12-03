@@ -15,6 +15,9 @@ using RetroGames.WebApi;
 using RetroGames.WebApi.ApiModels;
 using RetroGames.WebApi.Configuration;
 using RetroGames.WebApi.Middlewares;
+using Microsoft.AspNetCore.Identity;
+using RetroGames.Model.Model;
+using RetroGames.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -46,7 +49,8 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("ConnectionStrings:Default não configurada.");
 
 builder.Services.AddRepositorios(connectionString);
-builder.Services.AddServicosDeNegocio();
+builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
+builder.Services.AddScoped<IAutenticacaoService, AutenticacaoService>();
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
@@ -74,9 +78,11 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("FrontendPolicy", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
+        policy
+            .WithOrigins("http://localhost:5173", "http://localhost:5174")
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
     });
 });
 
@@ -114,6 +120,19 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var authService = scope.ServiceProvider.GetRequiredService<IAutenticacaoService>();
+    var adminEmail = app.Configuration["AdminInicial_Email"]
+        ?? Environment.GetEnvironmentVariable("AdminInicial_Email")
+        ?? throw new InvalidOperationException("AdminInicial_Email não configurado.");
+    var adminSenha = app.Configuration["AdminInicial_Senha"]
+        ?? Environment.GetEnvironmentVariable("AdminInicial_Senha")
+        ?? throw new InvalidOperationException("AdminInicial_Senha não configurada.");
+
+    await authService.GarantirAdministradorInicialAsync(adminEmail, adminSenha);
+}
+
 app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
@@ -124,7 +143,6 @@ if (app.Environment.IsDevelopment())
 app.UseCors("FrontendPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();

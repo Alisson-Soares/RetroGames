@@ -78,7 +78,7 @@ export default function App() {
             .then((dados) => {
                 if (!ativo) return;
                 setJogos(dados.itens ?? dados.Itens ?? []);
-                setTotal(dados.total ?? dados.Total ?? 0);
+                setTotal(dados.totalItens ?? dados.total ?? dados.Total ?? 0);
             })
             .catch((e) => {
                 if (ativo) setErro(`Catálogo: ${e.message}`);
@@ -134,8 +134,8 @@ export default function App() {
             anoLancamento: jogo.anoLancamento,
             preco: jogo.preco,
             estoque: jogo.estoque,
-            idPlataforma: jogo.plataforma?.id ?? plataformas[0]?.id ?? "",
-            idCondicaoJogo: jogo.condicaoJogo?.id ?? condicoes[0]?.id ?? "",
+            idPlataforma: jogo.idPlataforma ?? jogo.plataforma?.id ?? plataformas[0]?.id ?? "",
+            idCondicaoJogo: jogo.idCondicaoJogo ?? jogo.condicaoJogo?.id ?? condicoes[0]?.id ?? "",
             idsGeneros: (jogo.generos || []).map((g) => g.id),
         });
     }
@@ -376,10 +376,13 @@ export default function App() {
                 {jogos.map((jogo) => (
                     <article key={jogo.id} style={{ border: "1px solid #ccc", borderRadius: 8, padding: "1rem" }}>
                         <h3 style={{ marginTop: 0 }}>{jogo.nome}</h3>
-                        <p><strong>Plataforma:</strong> {jogo.plataforma?.nome} ({jogo.anoLancamento})</p>
-                        <p><strong>Condição:</strong> {jogo.condicaoJogo?.descricao}</p>
+                        <p><strong>Plataforma:</strong> {jogo.nomePlataforma ?? jogo.plataforma?.nome} ({jogo.anoLancamento})</p>
+                        <p><strong>Condição:</strong> {jogo.descricaoCondicao ?? jogo.condicaoJogo?.descricao}</p>
                         <p><strong>Preço:</strong> R$ {Number(jogo.preco).toFixed(2)} | <strong>Estoque:</strong> {jogo.estoque}</p>
-                        <p><strong>Gêneros:</strong> {jogo.generos?.map((g) => g.nome).join(", ")}</p>
+                        <p>
+                            <strong>Gêneros:</strong>{" "}
+                            {(jogo.nomesGeneros ?? jogo.generos?.map((g) => g.nome) ?? []).join(", ")}
+                        </p>
                         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                             <button onClick={() => handleVerDetalhe(jogo.id)}>Ver detalhe</button>
                             {autenticado && (
@@ -401,7 +404,7 @@ export default function App() {
                     </div>
                     <p>{jogoDetalhe.descricao || "Sem descrição cadastrada."}</p>
                     <p>
-                        <strong>Fabricante:</strong> {jogoDetalhe.plataforma?.fabricante} |{" "}
+                        <strong>Plataforma:</strong> {jogoDetalhe.nomePlataforma ?? jogoDetalhe.plataforma?.nome} |{" "}
                         <strong>Preço:</strong> R$ {Number(jogoDetalhe.preco).toFixed(2)} |{" "}
                         <strong>Estoque:</strong> {jogoDetalhe.estoque}
                     </p>

@@ -5,19 +5,28 @@ function authHeaders() {
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
+async function extrairData(res, mensagemPadrao) {
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(json.errorMessage || json.mensagem || mensagemPadrao);
+  }
+  return json && Object.prototype.hasOwnProperty.call(json, "data")
+      ? json.data
+      : json;
+}
+
 export async function loginAdmin(email, senha) {
-  const res = await fetch(`${API_URL}/api/auth/login`, {
+  const res = await fetch(`${API_URL}/api/Autenticacao/login`, {
     method: "POST",
+    credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, senha }),
   });
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.mensagem || "Falha na autenticação.");
+  const data = await extrairData(res, "Falha na autenticação.");
+  if (data?.token) {
+    localStorage.setItem("retrogames_token", data.token);
   }
-
-  localStorage.setItem("retrogames_token", data.token);
   return data;
 }
 
@@ -45,51 +54,46 @@ export async function listarJogos({
   params.set("tamanhoPagina", String(tamanhoPagina));
   if (incluirInativos) params.set("incluirInativos", "true");
 
-  const res = await fetch(`${API_URL}/api/jogos?${params.toString()}`, {
+  const res = await fetch(`${API_URL}/api/Jogo?${params.toString()}`, {
+    credentials: "include",
     headers: authHeaders(),
   });
 
-  if (!res.ok) {
-    throw new Error("Erro ao carregar o catálogo de jogos.");
-  }
-
-  return res.json();
+  return extrairData(res, "Erro ao carregar o catálogo de jogos.");
 }
 
 export async function buscarDetalheJogo(id) {
-  const res = await fetch(`${API_URL}/api/jogos/${id}`, {
+  const res = await fetch(`${API_URL}/api/Jogo/${id}`, {
+    credentials: "include",
     headers: authHeaders(),
   });
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.mensagem || "Erro ao consultar detalhe do jogo.");
-  }
-
-  return data;
+  return extrairData(res, "Erro ao consultar detalhe do jogo.");
 }
 
 export async function listarPlataformas() {
-  const res = await fetch(`${API_URL}/api/plataformas`);
-  if (!res.ok) throw new Error("Erro ao carregar plataformas.");
-  return res.json();
+  const res = await fetch(`${API_URL}/api/Plataforma`, {
+    credentials: "include",
+    headers: authHeaders(),
+  });
+
+  return extrairData(res, "Erro ao carregar plataformas.");
 }
 
 export async function listarGeneros() {
   const res = await fetch(`${API_URL}/api/generos`);
-  if (!res.ok) throw new Error("Erro ao carregar gêneros.");
-  return res.json();
+  return extrairData(res, "Erro ao carregar gêneros.");
 }
 
 export async function listarCondicoesJogo() {
   const res = await fetch(`${API_URL}/api/condicoes-jogo`);
-  if (!res.ok) throw new Error("Erro ao carregar condições de jogo.");
-  return res.json();
+  return extrairData(res, "Erro ao carregar condições de jogo.");
 }
 
 export async function criarJogo(payload) {
-  const res = await fetch(`${API_URL}/api/jogos`, {
+  const res = await fetch(`${API_URL}/api/Jogo`, {
     method: "POST",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
       ...authHeaders(),
@@ -97,17 +101,13 @@ export async function criarJogo(payload) {
     body: JSON.stringify(payload),
   });
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.mensagem || "Erro ao cadastrar jogo.");
-  }
-
-  return data;
+  return extrairData(res, "Erro ao cadastrar jogo.");
 }
 
 export async function alterarJogo(id, payload) {
-  const res = await fetch(`${API_URL}/api/jogos/${id}`, {
+  const res = await fetch(`${API_URL}/api/Jogo/${id}`, {
     method: "PUT",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
       ...authHeaders(),
@@ -115,20 +115,15 @@ export async function alterarJogo(id, payload) {
     body: JSON.stringify(payload),
   });
 
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error(data.mensagem || "Erro ao alterar jogo.");
-  }
+  return extrairData(res, "Erro ao alterar jogo.");
 }
 
 export async function desativarJogo(id) {
-  const res = await fetch(`${API_URL}/api/jogos/${id}`, {
+  const res = await fetch(`${API_URL}/api/Jogo/${id}`, {
     method: "DELETE",
+    credentials: "include",
     headers: authHeaders(),
   });
 
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error(data.mensagem || "Erro ao desativar jogo.");
-  }
+  return extrairData(res, "Erro ao desativar jogo.");
 }
