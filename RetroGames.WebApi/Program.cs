@@ -47,6 +47,11 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("ConnectionStrings:Default não configurada.");
 
 builder.Services.AddRepositorios(connectionString);
+builder.Services.AddScoped<IRepositorySet, RepositorySet>();
+builder.Services.AddScoped<IJogoService, JogoService>();
+builder.Services.AddScoped<IPlataformaService, PlataformaService>();
+builder.Services.AddScoped<IGeneroService, GeneroService>();
+builder.Services.AddScoped<ICondicaoJogoService, CondicaoJogoService>();
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 builder.Services.AddScoped<IAutenticacaoService, AutenticacaoService>();
 

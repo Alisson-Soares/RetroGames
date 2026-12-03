@@ -10,17 +10,18 @@ import {
     listarPlataformas,
     loginAdmin,
     logoutAdmin,
-    obterTokenSalvo,
+    obterSessaoAtual,
 } from "./services/api";
 
-const FORM_VAZIO = {
+const FORM_INICIAL = {
+    id: null,
     nome: "",
     descricao: "",
     anoLancamento: 1995,
-    preco: 100,
-    estoque: 1,
+    preco: "99.90",
+    estoque: 10,
     idPlataforma: "",
-    idCondicaoJogo: "",
+    idCondicaoJogo: 1,
     idsGeneros: [],
 };
 
@@ -29,39 +30,73 @@ export default function App() {
     const [generos, setGeneros] = useState([]);
     const [plataformas, setPlataformas] = useState([]);
     const [condicoes, setCondicoes] = useState([]);
+
     const [busca, setBusca] = useState("");
-    const [generoId, setGeneroId] = useState("");
+    const [generoSelecionado, setGeneroSelecionado] = useState("");
     const [pagina, setPagina] = useState(1);
     const [total, setTotal] = useState(0);
-    const [jogoDetalhe, setJogoDetalhe] = useState(null);
-    const [recarga, setRecarga] = useState(0);
-
-    const [email, setEmail] = useState("admin@retrogames.local");
-    const [senha, setSenha] = useState("");
-    const [autenticado, setAutenticado] = useState(() => Boolean(obterTokenSalvo()));
-
-    const [editandoId, setEditandoId] = useState(null);
-    const [form, setForm] = useState(FORM_VAZIO);
-
     const [carregando, setCarregando] = useState(false);
     const [erro, setErro] = useState("");
     const [aviso, setAviso] = useState("");
 
+    const [usuarioLogado, setUsuarioLogado] = useState(null);
+    const [emailLogin, setEmailLogin] = useState("");
+    const [senhaLogin, setSenhaLogin] = useState("");
+    const [erroLogin, setErroLogin] = useState("");
+    const [enviandoLogin, setEnviandoLogin] = useState(false);
+
+    const [jogoDetalhe, setJogoDetalhe] = useState(null);
+    const [formJogo, setFormJogo] = useState(FORM_INICIAL);
+    const [salvandoJogo, setSalvandoJogo] = useState(false);
+
     const tamanhoPagina = 6;
+    const isAdmin = usuarioLogado?.perfil === "Administrador";
+
+    async function carregarCatalogo(paginaAlvo = pagina, buscaAlvo = busca, generoAlvo = generoSelecionado) {
+        setCarregando(true);
+        setErro("");
+        try {
+            const dados = await listarJogos({
+                busca: buscaAlvo,
+                idsGeneros: generoAlvo ? [Number(generoAlvo)] : [],
+                pagina: paginaAlvo,
+                tamanhoPagina,
+            });
+            setJogos(dados.itens || []);
+            setTotal(dados.totalItens ?? dados.total ?? 0);
+        } catch (e) {
+            setErro(e.message);
+        } finally {
+            setCarregando(false);
+        }
+    }
 
     useEffect(() => {
-        Promise.all([listarGeneros(), listarPlataformas(), listarCondicoesJogo()])
-            .then(([gens, plats, conds]) => {
-                setGeneros(gens);
-                setPlataformas(plats);
-                setCondicoes(conds);
-                setForm((prev) => ({
-                    ...prev,
-                    idPlataforma: prev.idPlataforma || (plats[0]?.id ?? ""),
-                    idCondicaoJogo: prev.idCondicaoJogo || (conds[0]?.id ?? ""),
-                }));
+        obterSessaoAtual()
+            .then(setUsuarioLogado)
+            .catch(() => setUsuarioLogado(null));
+
+        listarGeneros()
+            .then(setGeneros)
+            .catch((e) => setErro(e.message));
+
+        listarPlataformas()
+            .then((lista) => {
+                setPlataformas(lista || []);
+                if (lista?.length) {
+                    setFormJogo((prev) => ({ ...prev, idPlataforma: prev.idPlataforma || lista[0].id }));
+                }
             })
-            .catch((e) => setErro(`Domínios: ${e.message}`));
+            .catch(() => {});
+
+        listarCondicoesJogo()
+            .then((lista) => {
+                setCondicoes(lista || []);
+                if (lista?.length) {
+                    setFormJogo((prev) => ({ ...prev, idCondicaoJogo: prev.idCondicaoJogo || lista[0].id }));
+                }
+            })
+            .catch(() => {});
     }, []);
 
     useEffect(() => {
@@ -71,17 +106,17 @@ export default function App() {
 
         listarJogos({
             busca,
-            idsGeneros: generoId ? [Number(generoId)] : [],
+            idsGeneros: generoSelecionado ? [Number(generoSelecionado)] : [],
             pagina,
             tamanhoPagina,
         })
             .then((dados) => {
                 if (!ativo) return;
-                setJogos(dados.itens ?? dados.Itens ?? []);
-                setTotal(dados.totalItens ?? dados.total ?? dados.Total ?? 0);
+                setJogos(dados.itens || []);
+                setTotal(dados.totalItens ?? dados.total ?? 0);
             })
             .catch((e) => {
-                if (ativo) setErro(`Catálogo: ${e.message}`);
+                if (ativo) setErro(e.message);
             })
             .finally(() => {
                 if (ativo) setCarregando(false);
@@ -90,28 +125,36 @@ export default function App() {
         return () => {
             ativo = false;
         };
-    }, [busca, generoId, pagina, recarga]);
+    }, [busca, generoSelecionado, pagina]);
 
     async function handleLogin(e) {
         e.preventDefault();
-        setErro("");
-        setAviso("");
+        setErroLogin("");
+        setEnviandoLogin(true);
         try {
-            const resp = await loginAdmin(email, senha);
-            setAutenticado(true);
-            setSenha("");
-            setAviso(`Autenticado como ${resp.nome} (${resp.perfil}).`);
+            const usuario = await loginAdmin(emailLogin, senhaLogin);
+            setUsuarioLogado(usuario);
+            setEmailLogin("");
+            setSenhaLogin("");
         } catch (err) {
-            setErro(err.message);
+            setErroLogin(err.message || "Falha ao autenticar.");
+        } finally {
+            setEnviandoLogin(false);
         }
     }
 
-    function handleLogout() {
-        logoutAdmin();
-        setAutenticado(false);
-        setEditandoId(null);
-        setForm(FORM_VAZIO);
-        setAviso("Sessão encerrada.");
+    async function handleLogout() {
+        setErroLogin("");
+        try {
+            await logoutAdmin();
+        } finally {
+            setUsuarioLogado(null);
+            setFormJogo((prev) => ({
+                ...FORM_INICIAL,
+                idPlataforma: plataformas[0]?.id || "",
+                idCondicaoJogo: condicoes[0]?.id || 1,
+            }));
+        }
     }
 
     async function handleVerDetalhe(id) {
@@ -119,29 +162,29 @@ export default function App() {
         try {
             const detalhe = await buscarDetalheJogo(id);
             setJogoDetalhe(detalhe);
-        } catch (err) {
-            setErro(err.message);
+        } catch (e) {
+            setErro(e.message);
         }
     }
 
     function iniciarEdicao(jogo) {
-        setErro("");
         setAviso("");
-        setEditandoId(jogo.id);
-        setForm({
-            nome: jogo.nome,
+        setErro("");
+        setFormJogo({
+            id: jogo.id,
+            nome: jogo.nome || "",
             descricao: jogo.descricao || "",
-            anoLancamento: jogo.anoLancamento,
-            preco: jogo.preco,
-            estoque: jogo.estoque,
-            idPlataforma: jogo.idPlataforma ?? jogo.plataforma?.id ?? plataformas[0]?.id ?? "",
-            idCondicaoJogo: jogo.idCondicaoJogo ?? jogo.condicaoJogo?.id ?? condicoes[0]?.id ?? "",
-            idsGeneros: (jogo.generos || []).map((g) => g.id),
+            anoLancamento: jogo.anoLancamento || 1995,
+            preco: String(jogo.preco ?? "0.00"),
+            estoque: jogo.estoque ?? 0,
+            idPlataforma: jogo.idPlataforma || plataformas[0]?.id || "",
+            idCondicaoJogo: jogo.idCondicaoJogo || condicoes[0]?.id || 1,
+            idsGeneros: jogo.idsGeneros || [],
         });
     }
 
     function alternarGeneroForm(idGenero) {
-        setForm((prev) => {
+        setFormJogo((prev) => {
             const existe = prev.idsGeneros.includes(idGenero);
             return {
                 ...prev,
@@ -157,45 +200,52 @@ export default function App() {
         setErro("");
         setAviso("");
 
+        if (!formJogo.idsGeneros.length) {
+            setErro("Selecione ao menos um gênero para o jogo.");
+            return;
+        }
+
         const payload = {
-            nome: form.nome,
-            descricao: form.descricao || null,
-            anoLancamento: Number(form.anoLancamento),
-            preco: Number(form.preco),
-            estoque: Number(form.estoque),
-            idPlataforma: Number(form.idPlataforma),
-            idCondicaoJogo: Number(form.idCondicaoJogo),
-            idsGeneros: form.idsGeneros.map(Number),
+            nome: formJogo.nome.trim(),
+            descricao: formJogo.descricao.trim() || null,
+            anoLancamento: Number(formJogo.anoLancamento),
+            preco: Number(formJogo.preco),
+            estoque: Number(formJogo.estoque),
+            idPlataforma: Number(formJogo.idPlataforma),
+            idCondicaoJogo: Number(formJogo.idCondicaoJogo),
+            idsGeneros: formJogo.idsGeneros.map(Number),
         };
 
+        setSalvandoJogo(true);
         try {
-            if (editandoId) {
-                await alterarJogo(editandoId, payload);
-                setAviso("Jogo alterado com sucesso.");
+            if (formJogo.id) {
+                await alterarJogo(formJogo.id, payload);
+                setAviso("Jogo atualizado com sucesso.");
             } else {
                 await criarJogo(payload);
                 setAviso("Jogo cadastrado com sucesso.");
             }
-            setEditandoId(null);
-            setForm({
-                ...FORM_VAZIO,
-                idPlataforma: plataformas[0]?.id ?? "",
-                idCondicaoJogo: condicoes[0]?.id ?? "",
+            setFormJogo({
+                ...FORM_INICIAL,
+                idPlataforma: plataformas[0]?.id || "",
+                idCondicaoJogo: condicoes[0]?.id || 1,
             });
-            setRecarga((r) => r + 1);
+            await carregarCatalogo(pagina);
         } catch (err) {
             setErro(err.message);
+        } finally {
+            setSalvandoJogo(false);
         }
     }
 
-    async function handleDesativar(id, nome) {
+    async function handleDesativarJogo(id) {
         setErro("");
         setAviso("");
         try {
             await desativarJogo(id);
-            setAviso(`"${nome}" foi desativado do catálogo.`);
+            setAviso("Jogo desativado com sucesso.");
             if (jogoDetalhe?.id === id) setJogoDetalhe(null);
-            setRecarga((r) => r + 1);
+            await carregarCatalogo(pagina);
         } catch (err) {
             setErro(err.message);
         }
@@ -204,119 +254,146 @@ export default function App() {
     const totalPaginas = Math.max(1, Math.ceil(total / tamanhoPagina));
 
     return (
-        <main style={{ maxWidth: 980, margin: "2rem auto", fontFamily: "sans-serif", padding: "0 1rem" }}>
+        <main style={{ maxWidth: 960, margin: "2rem auto", fontFamily: "sans-serif", padding: "0 1rem" }}>
             <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap", marginBottom: "1.5rem" }}>
-                <h1 style={{ margin: 0 }}>RetroGames</h1>
+                <h1 style={{ margin: 0 }}>RetroGames — Catálogo</h1>
 
-                {autenticado ? (
+                {usuarioLogado ? (
                     <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-                        <span>Modo Administrador ativo</span>
-                        <button onClick={handleLogout}>Sair</button>
+            <span>
+              Logado como <strong>{usuarioLogado.nome}</strong> ({usuarioLogado.perfil})
+            </span>
+                        <button type="button" onClick={handleLogout}>
+                            Sair
+                        </button>
                     </div>
                 ) : (
-                    <form onSubmit={handleLogin} style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+                    <form onSubmit={handleLogin} style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
                         <input
                             type="email"
-                            placeholder="E-mail"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="E-mail admin"
+                            value={emailLogin}
+                            onChange={(e) => setEmailLogin(e.target.value)}
                             required
                         />
                         <input
                             type="password"
                             placeholder="Senha"
-                            value={senha}
-                            onChange={(e) => setSenha(e.target.value)}
+                            value={senhaLogin}
+                            onChange={(e) => setSenhaLogin(e.target.value)}
                             required
                         />
-                        <button type="submit">Entrar</button>
+                        <button type="submit" disabled={enviandoLogin}>
+                            {enviandoLogin ? "Entrando..." : "Entrar"}
+                        </button>
                     </form>
                 )}
             </header>
 
-            {aviso && <p style={{ color: "seagreen", fontWeight: "bold" }}>{aviso}</p>}
-            {erro && <p style={{ color: "crimson", fontWeight: "bold" }}>{erro}</p>}
+            {erroLogin && <p style={{ color: "crimson" }}>{erroLogin}</p>}
+            {aviso && <p style={{ color: "seagreen" }}>{aviso}</p>}
+            {erro && <p style={{ color: "crimson" }}>{erro}</p>}
 
-            {autenticado && (
-                <section style={{ border: "1px solid #bbb", borderRadius: 8, padding: "1rem", marginBottom: "1.5rem", background: "#f7f7f7" }}>
-                    <h2 style={{ marginTop: 0 }}>{editandoId ? `Editando Jogo #${editandoId}` : "Cadastrar Novo Jogo"}</h2>
-                    <form onSubmit={handleSalvarJogo} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.75rem" }}>
-                        <input
-                            type="text"
-                            placeholder="Nome do jogo"
-                            value={form.nome}
-                            onChange={(e) => setForm({ ...form, nome: e.target.value })}
-                            required
-                        />
-                        <input
-                            type="number"
-                            placeholder="Ano"
-                            value={form.anoLancamento}
-                            onChange={(e) => setForm({ ...form, anoLancamento: e.target.value })}
-                            required
-                        />
-                        <input
-                            type="number"
-                            step="0.01"
-                            placeholder="Preço (R$)"
-                            value={form.preco}
-                            onChange={(e) => setForm({ ...form, preco: e.target.value })}
-                            required
-                        />
-                        <input
-                            type="number"
-                            placeholder="Estoque"
-                            value={form.estoque}
-                            onChange={(e) => setForm({ ...form, estoque: e.target.value })}
-                            required
-                        />
-                        <select
-                            value={form.idPlataforma}
-                            onChange={(e) => setForm({ ...form, idPlataforma: e.target.value })}
-                            required
-                        >
-                            {plataformas.map((p) => (
-                                <option key={p.id} value={p.id}>{p.nome}</option>
-                            ))}
-                        </select>
-                        <select
-                            value={form.idCondicaoJogo}
-                            onChange={(e) => setForm({ ...form, idCondicaoJogo: e.target.value })}
-                            required
-                        >
-                            {condicoes.map((c) => (
-                                <option key={c.id} value={c.id}>{c.descricao}</option>
-                            ))}
-                        </select>
+            {isAdmin && (
+                <section style={{ border: "1px solid #8bc38b", borderRadius: 8, padding: "1rem", marginBottom: "1.5rem" }}>
+                    <h2 style={{ marginTop: 0 }}>{formJogo.id ? `Editar Jogo #${formJogo.id}` : "Novo Jogo (Admin)"}</h2>
+                    <form onSubmit={handleSalvarJogo} style={{ display: "grid", gap: "0.75rem" }}>
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.75rem" }}>
+                            <input
+                                type="text"
+                                placeholder="Nome do jogo"
+                                value={formJogo.nome}
+                                onChange={(e) => setFormJogo({ ...formJogo, nome: e.target.value })}
+                                required
+                            />
+                            <input
+                                type="number"
+                                placeholder="Ano"
+                                value={formJogo.anoLancamento}
+                                onChange={(e) => setFormJogo({ ...formJogo, anoLancamento: e.target.value })}
+                                required
+                            />
+                            <input
+                                type="number"
+                                step="0.01"
+                                placeholder="Preço"
+                                value={formJogo.preco}
+                                onChange={(e) => setFormJogo({ ...formJogo, preco: e.target.value })}
+                                required
+                            />
+                            <input
+                                type="number"
+                                placeholder="Estoque"
+                                value={formJogo.estoque}
+                                onChange={(e) => setFormJogo({ ...formJogo, estoque: e.target.value })}
+                                required
+                            />
+                        </div>
+
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.75rem" }}>
+                            <select
+                                value={formJogo.idPlataforma}
+                                onChange={(e) => setFormJogo({ ...formJogo, idPlataforma: e.target.value })}
+                                required
+                            >
+                                <option value="">Selecione a plataforma</option>
+                                {plataformas.map((p) => (
+                                    <option key={p.id} value={p.id}>
+                                        {p.nome}
+                                    </option>
+                                ))}
+                            </select>
+
+                            <select
+                                value={formJogo.idCondicaoJogo}
+                                onChange={(e) => setFormJogo({ ...formJogo, idCondicaoJogo: e.target.value })}
+                                required
+                            >
+                                {condicoes.map((c) => (
+                                    <option key={c.id} value={c.id}>
+                                        {c.descricao}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
                         <input
                             type="text"
                             placeholder="Descrição (opcional)"
-                            value={form.descricao}
-                            onChange={(e) => setForm({ ...form, descricao: e.target.value })}
-                            style={{ gridColumn: "1 / -1" }}
+                            value={formJogo.descricao}
+                            onChange={(e) => setFormJogo({ ...formJogo, descricao: e.target.value })}
                         />
-                        <div style={{ gridColumn: "1 / -1", display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+
+                        <div>
                             <strong>Gêneros:</strong>
-                            {generos.map((g) => (
-                                <label key={g.id} style={{ display: "flex", gap: "0.25rem", alignItems: "center" }}>
-                                    <input
-                                        type="checkbox"
-                                        checked={form.idsGeneros.includes(g.id)}
-                                        onChange={() => alternarGeneroForm(g.id)}
-                                    />
-                                    {g.nome}
-                                </label>
-                            ))}
+                            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "0.25rem" }}>
+                                {generos.map((g) => (
+                                    <label key={g.id} style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
+                                        <input
+                                            type="checkbox"
+                                            checked={formJogo.idsGeneros.includes(g.id)}
+                                            onChange={() => alternarGeneroForm(g.id)}
+                                        />
+                                        {g.nome}
+                                    </label>
+                                ))}
+                            </div>
                         </div>
-                        <div style={{ gridColumn: "1 / -1", display: "flex", gap: "0.5rem" }}>
-                            <button type="submit">{editandoId ? "Salvar alterações" : "Cadastrar jogo"}</button>
-                            {editandoId && (
+
+                        <div style={{ display: "flex", gap: "0.5rem" }}>
+                            <button type="submit" disabled={salvandoJogo}>
+                                {salvandoJogo ? "Salvando..." : formJogo.id ? "Salvar alterações" : "Cadastrar jogo"}
+                            </button>
+                            {formJogo.id && (
                                 <button
                                     type="button"
-                                    onClick={() => {
-                                        setEditandoId(null);
-                                        setForm(FORM_VAZIO);
-                                    }}
+                                    onClick={() =>
+                                        setFormJogo({
+                                            ...FORM_INICIAL,
+                                            idPlataforma: plataformas[0]?.id || "",
+                                            idCondicaoJogo: condicoes[0]?.id || 1,
+                                        })
+                                    }
                                 >
                                     Cancelar edição
                                 </button>
@@ -326,10 +403,32 @@ export default function App() {
                 </section>
             )}
 
-            <section style={{ display: "flex", gap: "0.75rem", marginBottom: "1.5rem", flexWrap: "wrap" }}>
+            {jogoDetalhe && (
+                <section style={{ border: "1px solid #888", borderRadius: 8, padding: "1rem", marginBottom: "1.5rem" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                        <h2 style={{ margin: 0 }}>{jogoDetalhe.nome}</h2>
+                        <button type="button" onClick={() => setJogoDetalhe(null)}>
+                            Fechar
+                        </button>
+                    </div>
+                    <p>{jogoDetalhe.descricao || "Sem descrição cadastrada."}</p>
+                    <p>
+                        <strong>Plataforma:</strong> {jogoDetalhe.nomePlataforma} ({jogoDetalhe.anoLancamento}) |{" "}
+                        <strong>Condição:</strong> {jogoDetalhe.descricaoCondicao}
+                    </p>
+                    <p>
+                        <strong>Preço:</strong> R$ {Number(jogoDetalhe.preco).toFixed(2)} | <strong>Estoque:</strong> {jogoDetalhe.estoque}
+                    </p>
+                    <p>
+                        <strong>Gêneros:</strong> {(jogoDetalhe.nomesGeneros || []).join(", ") || "—"}
+                    </p>
+                </section>
+            )}
+
+            <div style={{ display: "flex", gap: "0.75rem", marginBottom: "1.5rem", flexWrap: "wrap" }}>
                 <input
                     type="text"
-                    placeholder="Buscar por nome (ex: Mario, Zelda)..."
+                    placeholder="Buscar jogo por nome..."
                     value={busca}
                     onChange={(e) => {
                         setBusca(e.target.value);
@@ -338,9 +437,9 @@ export default function App() {
                 />
 
                 <select
-                    value={generoId}
+                    value={generoSelecionado}
                     onChange={(e) => {
-                        setGeneroId(e.target.value);
+                        setGeneroSelecionado(e.target.value);
                         setPagina(1);
                     }}
                 >
@@ -351,67 +450,39 @@ export default function App() {
                         </option>
                     ))}
                 </select>
-
-                {(busca || generoId) && (
-                    <button
-                        type="button"
-                        onClick={() => {
-                            setBusca("");
-                            setGeneroId("");
-                            setPagina(1);
-                        }}
-                    >
-                        Limpar filtros
-                    </button>
-                )}
-            </section>
+            </div>
 
             {carregando && <p>Carregando catálogo...</p>}
 
-            {!carregando && !erro && jogos.length === 0 && (
-                <p>Nenhum jogo encontrado para o filtro atual.</p>
-            )}
-
-            <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(270px, 1fr))", gap: "1rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "1rem" }}>
                 {jogos.map((jogo) => (
                     <article key={jogo.id} style={{ border: "1px solid #ccc", borderRadius: 8, padding: "1rem" }}>
-                        <h3 style={{ marginTop: 0 }}>{jogo.nome}</h3>
-                        <p><strong>Plataforma:</strong> {jogo.nomePlataforma ?? jogo.plataforma?.nome} ({jogo.anoLancamento})</p>
-                        <p><strong>Condição:</strong> {jogo.descricaoCondicao ?? jogo.condicaoJogo?.descricao}</p>
+                        <h3>{jogo.nome}</h3>
+                        <p><strong>Plataforma:</strong> {jogo.nomePlataforma || "—"} ({jogo.anoLancamento})</p>
+                        <p><strong>Condição:</strong> {jogo.descricaoCondicao || "—"}</p>
                         <p><strong>Preço:</strong> R$ {Number(jogo.preco).toFixed(2)} | <strong>Estoque:</strong> {jogo.estoque}</p>
-                        <p>
-                            <strong>Gêneros:</strong>{" "}
-                            {(jogo.nomesGeneros ?? jogo.generos?.map((g) => g.nome) ?? []).join(", ")}
-                        </p>
-                        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-                            <button onClick={() => handleVerDetalhe(jogo.id)}>Ver detalhe</button>
-                            {autenticado && (
+                        <p><strong>Gêneros:</strong> {(jogo.nomesGeneros || []).join(", ") || "—"}</p>
+
+                        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.75rem" }}>
+                            <button type="button" onClick={() => handleVerDetalhe(jogo.id)}>
+                                Detalhes
+                            </button>
+                            {isAdmin && (
                                 <>
-                                    <button onClick={() => iniciarEdicao(jogo)}>Editar</button>
-                                    <button onClick={() => handleDesativar(jogo.id, jogo.nome)}>Desativar</button>
+                                    <button type="button" onClick={() => iniciarEdicao(jogo)}>
+                                        Editar
+                                    </button>
+                                    <button type="button" onClick={() => handleDesativarJogo(jogo.id)}>
+                                        Desativar
+                                    </button>
                                 </>
                             )}
                         </div>
                     </article>
                 ))}
-            </section>
+            </div>
 
-            {jogoDetalhe && (
-                <section style={{ marginTop: "1.5rem", border: "1px solid #888", borderRadius: 8, padding: "1rem", background: "#fafafa" }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <h2 style={{ margin: 0 }}>{jogoDetalhe.nome}</h2>
-                        <button onClick={() => setJogoDetalhe(null)}>Fechar</button>
-                    </div>
-                    <p>{jogoDetalhe.descricao || "Sem descrição cadastrada."}</p>
-                    <p>
-                        <strong>Plataforma:</strong> {jogoDetalhe.nomePlataforma ?? jogoDetalhe.plataforma?.nome} |{" "}
-                        <strong>Preço:</strong> R$ {Number(jogoDetalhe.preco).toFixed(2)} |{" "}
-                        <strong>Estoque:</strong> {jogoDetalhe.estoque}
-                    </p>
-                </section>
-            )}
-
-            <footer style={{ display: "flex", gap: "1rem", alignItems: "center", marginTop: "1.5rem" }}>
+            <div style={{ display: "flex", gap: "1rem", alignItems: "center", marginTop: "1.5rem" }}>
                 <button disabled={pagina <= 1} onClick={() => setPagina((p) => p - 1)}>
                     Anterior
                 </button>
@@ -419,7 +490,7 @@ export default function App() {
                 <button disabled={pagina >= totalPaginas} onClick={() => setPagina((p) => p + 1)}>
                     Próxima
                 </button>
-            </footer>
+            </div>
         </main>
     );
 }

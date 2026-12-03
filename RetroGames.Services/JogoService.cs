@@ -36,6 +36,15 @@ public class JogoService : IJogoService
                 .Select(v => v.IdJogo)
                 .Distinct()
                 .ToList();
+
+            if (idsJogosDoGenero.Count == 0)
+            {
+                return new JogoCatalogoResultado(
+                    new List<JogoCatalogoItem>(),
+                    0,
+                    paginaValida,
+                    tamanhoValido);
+            }
         }
 
         var (jogos, total) = await _repositorio.Jogo.ListarAsync(
