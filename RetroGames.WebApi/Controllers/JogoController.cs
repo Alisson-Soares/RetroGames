@@ -63,4 +63,48 @@ public class JogoController : ControllerBase
             Data = detalhe.ParaDetalheResponse()
         });
     }
+
+    [HttpPost]
+    public async Task<ActionResult<RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>>> Inserir(
+        InserirJogoRequestApiModel request)
+    {
+        var modelo = request.ParaModel();
+        var idGerado = await _jogoService.InserirAsync(modelo, request.IdsGeneros);
+        var detalhe = await _jogoService.BuscarPorIdAsync(idGerado);
+
+        var envelope = new RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>
+        {
+            ResponseCode = ResponseCodes.SUCESSO,
+            Data = detalhe.ParaDetalheResponse()
+        };
+
+        return CreatedAtAction(nameof(ListarPorId), new { id = idGerado }, envelope);
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>>> Alterar(
+        int id,
+        AlterarJogoRequestApiModel request)
+    {
+        var modelo = request.ParaModel(id);
+        await _jogoService.AlterarAsync(modelo, request.IdsGeneros);
+        var detalhe = await _jogoService.BuscarPorIdAsync(id);
+
+        return Ok(new RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>
+        {
+            ResponseCode = ResponseCodes.SUCESSO,
+            Data = detalhe.ParaDetalheResponse()
+        });
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<ActionResult<RetroGamesResponseApiModel<object>>> Excluir(int id)
+    {
+        await _jogoService.DesativarAsync(id);
+
+        return Ok(new RetroGamesResponseApiModel<object>
+        {
+            ResponseCode = ResponseCodes.SUCESSO
+        });
+    }
 }
