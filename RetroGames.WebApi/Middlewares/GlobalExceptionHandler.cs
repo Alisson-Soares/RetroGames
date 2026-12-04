@@ -26,14 +26,14 @@ public class GlobalExceptionHandler : IExceptionHandler
     {
         if (exception is BusinessRuleException businessEx)
         {
-            var statusCode = (int)businessEx.Erro.HttpStatus;
-            httpContext.Response.StatusCode = statusCode;
+            httpContext.Response.StatusCode = businessEx.Erro.Status;
             httpContext.Response.ContentType = "application/json";
 
-            var payload = new RetroGamesResponseApiModel
+            var payload = new RetroGamesResponseApiModel<object?>
             {
-                ResponseCode = businessEx.Erro.Number,
-                ErrorMessage = businessEx.Message
+                ResponseCode = businessEx.Erro.Code,
+                ErrorMessage = businessEx.Message,
+                Data = null
             };
 
             await httpContext.Response.WriteAsJsonAsync(payload, cancellationToken);

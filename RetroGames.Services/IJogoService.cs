@@ -6,14 +6,15 @@ namespace RetroGames.Services;
 
 public interface IJogoService
 {
-    Task<JogoCatalogoResultado> ListarAsync(
+    Task<(List<JogoDetalhe> Itens, int Total)> ListarAsync(
         string? busca,
         int? idPlataforma,
-        int? idGenero,
+        List<int>? idsGeneros,
         int pagina,
-        int tamanhoPagina);
+        int tamanhoPagina,
+        bool incluirInativos = false);
 
-    Task<JogoDetalheServiceModel> BuscarPorIdAsync(int id);
+    Task<JogoDetalhe> BuscarPorIdAsync(int id, bool incluirInativos = false);
 
     Task<int> InserirAsync(Jogo jogo, List<int> idsGeneros);
 

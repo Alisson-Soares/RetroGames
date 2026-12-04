@@ -7,23 +7,23 @@ namespace RetroGames.WebApi;
 
 public static class JogoMapper
 {
-    public static ListarJogoResponseApiModel ParaListarResponse(this JogoCatalogoItem item)
+    public static ListarJogoResponseApiModel ParaListarResponse(this JogoDetalhe detalhe)
     {
         return new ListarJogoResponseApiModel
         {
-            Id = item.Jogo.Id,
-            Nome = item.Jogo.Nome ?? string.Empty,
-            AnoLancamento = item.Jogo.AnoLancamento,
-            Preco = item.Jogo.Preco,
-            Estoque = item.Jogo.Estoque,
-            Ativo = item.Jogo.Ativo,
-            NomePlataforma = item.Plataforma.Nome ?? string.Empty,
-            DescricaoCondicao = item.Condicao.Descricao ?? string.Empty,
-            NomesGeneros = item.Generos.Select(g => g.Nome ?? string.Empty).ToList()
+            Id = detalhe.Jogo.Id,
+            Nome = detalhe.Jogo.Nome ?? string.Empty,
+            AnoLancamento = detalhe.Jogo.AnoLancamento,
+            Preco = detalhe.Jogo.Preco,
+            Estoque = detalhe.Jogo.Estoque,
+            Ativo = detalhe.Jogo.Ativo,
+            NomePlataforma = detalhe.Plataforma.Nome ?? string.Empty,
+            DescricaoCondicao = detalhe.CondicaoJogo.Descricao ?? string.Empty,
+            NomesGeneros = detalhe.Generos.Select(g => g.Nome ?? string.Empty).ToList()
         };
     }
 
-    public static ListarPorIdJogoResponseApiModel ParaDetalheResponse(this JogoDetalheServiceModel detalhe)
+    public static ListarPorIdJogoResponseApiModel ParaDetalheResponse(this JogoDetalhe detalhe)
     {
         return new ListarPorIdJogoResponseApiModel
         {
@@ -35,9 +35,9 @@ public static class JogoMapper
             Estoque = detalhe.Jogo.Estoque,
             Ativo = detalhe.Jogo.Ativo,
             IdPlataforma = detalhe.Jogo.IdPlataforma,
-            NomePlataforma = detalhe.NomePlataforma ?? string.Empty,
+            NomePlataforma = detalhe.Plataforma.Nome ?? string.Empty,
             IdCondicaoJogo = detalhe.Jogo.IdCondicaoJogo,
-            DescricaoCondicao = detalhe.DescricaoCondicao ?? string.Empty,
+            DescricaoCondicao = detalhe.CondicaoJogo.Descricao ?? string.Empty,
             Generos = detalhe.Generos
                 .Select(g => new GeneroResumoResponseApiModel
                 {

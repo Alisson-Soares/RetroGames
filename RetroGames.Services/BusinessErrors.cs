@@ -1,48 +1,20 @@
-using System.Net;
-
 namespace RetroGames.Services;
-
-public sealed record BusinessError(
-    string Code,
-    int Number,
-    string Message,
-    HttpStatusCode HttpStatus);
 
 public static class BusinessErrors
 {
-    public static readonly BusinessError PlataformaNaoEncontrada = new(
-        "PLATAFORMA_NAO_ENCONTRADA",
-        100,
-        "Plataforma não encontrada.",
-        HttpStatusCode.NotFound);
+    // Plataforma
+    public static readonly (int Code, string Message) PlataformaNomeDuplicado = (8, "Já existe uma plataforma com este nome.");
+    public static readonly (int Code, string Message) PlataformaPossuiJogos = (9, "Não é possível excluir: existem jogos desta plataforma.");
+    public static readonly (int Code, string Message) PlataformaInexistente = (11, "A plataforma informada não existe.");
 
-    public static readonly BusinessError PlataformaNomeDuplicado = new(
-        "PLATAFORMA_NOME_DUPLICADO",
-        101,
-        "Já existe uma plataforma com esse nome.",
-        HttpStatusCode.Conflict);
-
-    public static readonly BusinessError PlataformaPossuiJogos = new(
-        "PLATAFORMA_POSSUI_JOGOS",
-        102,
-        "Não é possível excluir uma plataforma que possui jogos associados.",
-        HttpStatusCode.Conflict);
-
-    public static readonly BusinessError JogoNaoEncontrado = new(
-        "JOGO_NAO_ENCONTRADO",
-        103,
-        "Jogo não encontrado.",
-        HttpStatusCode.NotFound);
-
-    public static readonly BusinessError CondicaoNaoEncontrada = new(
-        "CONDICAO_NAO_ENCONTRADA",
-        104,
-        "Condição de jogo não encontrada.",
-        HttpStatusCode.NotFound);
-
-    public static readonly BusinessError GeneroNaoEncontrado = new(
-        "GENERO_NAO_ENCONTRADA",
-        105,
-        "Gênero não encontrado.",
-        HttpStatusCode.NotFound);
+    // Jogo, Gênero e Condição
+    public static readonly (int Code, string Message) JogoInexistente = (12, "O jogo informado não existe.");
+    public static readonly (int Code, string Message) JogoJaInativo = (13, "Este jogo já está inativo.");
+    public static readonly (int Code, string Message) CondicaoJogoInexistente = (14, "A condição de jogo informada não existe.");
+    public static readonly (int Code, string Message) GeneroInexistente = (15, "Um ou mais gêneros informados não existem.");
+    public static readonly (int Code, string Message) JogoSemGeneros = (16, "O jogo deve possuir pelo menos um gênero associado.");
+    public static readonly (int Code, string Message) JogoPrecoInvalido = (17, "O preço do jogo deve ser maior que zero.");
+    public static readonly (int Code, string Message) JogoEstoqueInvalido = (18, "O estoque do jogo não pode ser negativo.");
+    public static readonly (int Code, string Message) PlataformaNaoEncontrada = PlataformaInexistente;
+    public static readonly (int Code, string Message) JogoNaoEncontrado = JogoInexistente;
 }
