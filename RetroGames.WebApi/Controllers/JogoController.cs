@@ -25,6 +25,7 @@ public class JogoController : ControllerBase
     {
         var pagina = request.Pagina < 1 ? 1 : request.Pagina;
         var tamanhoPagina = request.TamanhoPagina < 1 ? 12 : request.TamanhoPagina;
+        var podeVerInativos = User.IsInRole("Administrador") && request.IncluirInativos;
 
         var resultado = await _jogoService.ListarAsync(
             request.Busca,
@@ -32,7 +33,7 @@ public class JogoController : ControllerBase
             request.IdsGeneros,
             pagina,
             tamanhoPagina,
-            incluirInativos: false);
+            incluirInativos: podeVerInativos);
 
         var totalPaginas = resultado.Total == 0
             ? 0
@@ -57,7 +58,8 @@ public class JogoController : ControllerBase
     [HttpGet("{id:int}")]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>>> ListarPorId(int id)
     {
-        var detalhe = await _jogoService.BuscarPorIdAsync(id);
+        var podeVerInativos = User.IsInRole("Administrador");
+        var detalhe = await _jogoService.BuscarPorIdAsync(id, incluirInativos: podeVerInativos);
 
         return Ok(new RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>
         {
