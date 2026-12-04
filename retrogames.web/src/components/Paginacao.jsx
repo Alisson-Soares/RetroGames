@@ -7,7 +7,7 @@ export default function Paginacao({ pagina, totalPaginas, aoMudarPagina }) {
 
     return (
         <nav aria-label="Paginação do catálogo" className="mt-4">
-            <ul className="pagination justify-content-center flex-wrap mb-0">
+            <ul className="pagination rg-paginacao justify-content-center flex-wrap mb-0 gap-1">
                 <li className={`page-item ${pagina <= 1 ? "disabled" : ""}`}>
                     <button
                         type="button"

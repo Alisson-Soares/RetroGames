@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { generoApi, jogoApi, plataformaApi } from "../../api/servicos";
 import { obterMensagemErro } from "../../api/erros";
+import { useCarrinho } from "../../contexts/CarrinhoContext";
+import BarraBuscaCarro from "../../components/BarraBuscaCarro";
+import FiltrosHollowKnight from "../../components/FiltrosHollowKnight";
 import CardJogo from "../../components/CardJogo";
 import Paginacao from "../../components/Paginacao";
 import {
@@ -14,6 +17,7 @@ const TAMANHO_PAGINA = 12;
 
 export default function Catalogo() {
     const [searchParams, setSearchParams] = useSearchParams();
+    const { adicionarItem } = useCarrinho();
 
     const buscaUrl = searchParams.get("busca") ?? "";
     const idPlataformaUrl = searchParams.get("idPlataforma") ?? "";
@@ -26,6 +30,7 @@ export default function Catalogo() {
 
     const [jogos, setJogos] = useState([]);
     const [totalPaginas, setTotalPaginas] = useState(1);
+    const [avisoCarrinho, setAvisoCarrinho] = useState("");
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState("");
     const [recarga, setRecarga] = useState(0);
@@ -54,27 +59,29 @@ export default function Catalogo() {
 
     const atualizarParametros = useCallback(
         (atualizacoes, resetarPagina = false) => {
-            const proximo = new URLSearchParams(searchParams);
+            setSearchParams((prev) => {
+                const proximo = new URLSearchParams(prev);
 
-            for (const [chave, valor] of Object.entries(atualizacoes)) {
-                if (valor === "" || valor === null || valor === undefined) {
-                    proximo.delete(chave);
-                } else {
-                    proximo.set(chave, String(valor));
+                for (const [chave, valor] of Object.entries(atualizacoes)) {
+                    if (valor === "" || valor === null || valor === undefined) {
+                        proximo.delete(chave);
+                    } else {
+                        proximo.set(chave, String(valor));
+                    }
                 }
-            }
 
-            if (resetarPagina) {
-                proximo.set("pagina", "1");
-            }
+                if (resetarPagina) {
+                    proximo.set("pagina", "1");
+                }
 
-            setSearchParams(proximo);
+                return proximo;
+            });
         },
-        [searchParams, setSearchParams]
+        [setSearchParams]
     );
 
     useEffect(() => {
-        let ativo = true;
+        const controller = new AbortController();
         setCarregando(true);
         setErro("");
 
@@ -86,9 +93,9 @@ export default function Catalogo() {
                 pagina: paginaUrl,
                 tamanhoPagina: TAMANHO_PAGINA,
                 incluirInativos: false,
+                signal: controller.signal,
             })
             .then((dados) => {
-                if (!ativo) return;
                 const itens = dados?.itens ?? [];
                 const totalItens = dados?.totalItens ?? dados?.total ?? itens.length;
                 const calculado =
@@ -99,16 +106,16 @@ export default function Catalogo() {
                 setTotalPaginas(Math.max(1, calculado));
             })
             .catch((e) => {
-                if (!ativo) return;
+                if (e.name === "CanceledError" || e.code === "ERR_CANCELED") return;
                 setErro(obterMensagemErro(e, "Não foi possível carregar o catálogo."));
                 setJogos([]);
             })
             .finally(() => {
-                if (ativo) setCarregando(false);
+                if (!controller.signal.aborted) setCarregando(false);
             });
 
         return () => {
-            ativo = false;
+            controller.abort();
         };
     }, [buscaUrl, idPlataformaUrl, idGeneroUrl, paginaUrl, recarga]);
 
@@ -117,73 +124,72 @@ export default function Catalogo() {
         atualizarParametros({ busca: textoBusca.trim() }, true);
     }
 
+    function handleLimparFiltros() {
+        setTextoBusca("");
+        atualizarParametros({ busca: "", idPlataforma: "", idGenero: "" }, true);
+    }
+
+    function handleAdicionarAoCarrinho(jogo) {
+        adicionarItem(
+            {
+                id: jogo.id,
+                nome: jogo.nome,
+                preco: jogo.preco,
+                nomePlataforma: jogo.nomePlataforma ?? jogo.plataforma?.nome ?? "",
+                estoque: jogo.estoque,
+            },
+            1
+        );
+        setAvisoCarrinho(`"${jogo.nome}" adicionado ao carrinho.`);
+    }
+
+    const temFiltrosAtivos = Boolean(buscaUrl || idPlataformaUrl || idGeneroUrl);
+
     return (
         <div>
-            <h1 className="h3 mb-4">Catálogo de Jogos</h1>
-
-            <form className="row g-2 mb-4" onSubmit={handleSubmitBusca}>
-                <div className="col-md-5">
-                    <label htmlFor="campoBusca" className="visually-hidden">
-                        Buscar jogo por nome
-                    </label>
-                    <input
-                        id="campoBusca"
-                        type="search"
-                        className="form-control"
-                        placeholder="Buscar por nome..."
-                        value={textoBusca}
-                        onChange={(e) => setTextoBusca(e.target.value)}
-                    />
+            <header className="rg-cabecalho-pagina">
+                <div>
+                    <h1 className="h3 rg-titulo-pagina">Catálogo de Jogos</h1>
+                    <p className="rg-subtitulo-pagina">
+                        Acelere sua busca pela pista e explore clássicos por plataforma ou gênero.
+                    </p>
                 </div>
+                <span className="rg-badge rg-badge-ativo">Acervo Retrô</span>
+            </header>
 
-                <div className="col-md-3">
-                    <label htmlFor="filtroPlataforma" className="visually-hidden">
-                        Filtrar por plataforma
-                    </label>
-                    <select
-                        id="filtroPlataforma"
-                        className="form-select"
-                        value={idPlataformaUrl}
-                        onChange={(e) =>
-                            atualizarParametros({ idPlataforma: e.target.value }, true)
-                        }
-                    >
-                        <option value="">Todas as plataformas</option>
-                        {plataformas.map((p) => (
-                            <option key={p.id} value={p.id}>
-                                {p.nome}
-                            </option>
-                        ))}
-                    </select>
+            {avisoCarrinho && (
+                <div
+                    className="rg-alerta rg-alerta-sucesso d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"
+                    role="alert"
+                >
+                    <span>{avisoCarrinho}</span>
+                    <Link to="/carrinho" className="btn btn-sm rg-btn-primario">
+                        Ver carrinho
+                    </Link>
                 </div>
+            )}
 
-                <div className="col-md-2">
-                    <label htmlFor="filtroGenero" className="visually-hidden">
-                        Filtrar por gênero
-                    </label>
-                    <select
-                        id="filtroGenero"
-                        className="form-select"
-                        value={idGeneroUrl}
-                        onChange={(e) =>
-                            atualizarParametros({ idGenero: e.target.value }, true)
-                        }
-                    >
-                        <option value="">Todos os gêneros</option>
-                        {generos.map((g) => (
-                            <option key={g.id} value={g.id}>
-                                {g.nome}
-                            </option>
-                        ))}
-                    </select>
-                </div>
+            <BarraBuscaCarro
+                valor={textoBusca}
+                aoAlterar={setTextoBusca}
+                aoEnviar={handleSubmitBusca}
+                placeholder="Digite o nome do jogo para acelerar..."
+            />
 
-                <div className="col-md-2 d-grid">
-                    <button type="submit" className="btn btn-primary">
-                        Buscar
-                    </button>
-                </div>
-            </form>
+            <FiltrosHollowKnight
+                plataformas={plataformas}
+                generos={generos}
+                idPlataformaSelecionada={idPlataformaUrl}
+                idGeneroSelecionado={idGeneroUrl}
+                aoSelecionarPlataforma={(valor) =>
+                    atualizarParametros({ idPlataforma: valor }, true)
+                }
+                aoSelecionarGenero={(valor) =>
+                    atualizarParametros({ idGenero: valor }, true)
+                }
+                temFiltrosAtivos={temFiltrosAtivos}
+                aoLimparFiltros={handleLimparFiltros}
+            />
 
             {carregando && <Carregando mensagem="Carregando catálogo..." />}
 
@@ -202,7 +208,11 @@ export default function Catalogo() {
                 <>
                     <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
                         {jogos.map((jogo) => (
-                            <CardJogo key={jogo.id} jogo={jogo} />
+                            <CardJogo
+                                key={jogo.id}
+                                jogo={jogo}
+                                aoAdicionarAoCarrinho={() => handleAdicionarAoCarrinho(jogo)}
+                            />
                         ))}
                     </div>
 

@@ -18,6 +18,7 @@ export const jogoApi = {
                pagina = 1,
                tamanhoPagina = 12,
                incluirInativos = false,
+               signal,
            } = {}) {
         const params = new URLSearchParams();
 
@@ -32,11 +33,11 @@ export const jogoApi = {
         params.set("tamanhoPagina", String(tamanhoPagina));
         if (incluirInativos) params.set("incluirInativos", "true");
 
-        return api.get("/api/Jogo", { params }).then((r) => r.data?.data ?? r.data);
+        return api.get("/api/Jogo", { params, signal }).then((r) => r.data?.data ?? r.data);
     },
 
-    buscarPorId(id) {
-        return api.get(`/api/Jogo/${id}`).then((r) => r.data?.data ?? r.data);
+    buscarPorId(id, { signal } = {}) {
+        return api.get(`/api/Jogo/${id}`, { signal }).then((r) => r.data?.data ?? r.data);
     },
 
     inserir(payload) {

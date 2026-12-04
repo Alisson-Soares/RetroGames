@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { obterErrosDosCampos, obterMensagemErro } from "../../api/erros";
 import { plataformaApi } from "../../api/servicos";
+import { Carregando, EstadoVazio, MensagemErro } from "../../components/MensagensEstado";
 
 const FORM_VAZIO = {
     nome: "",
@@ -109,144 +110,157 @@ export default function Plataforma() {
     const erroAno = errosCampos.anoLancamento || errosCampos.AnoLancamento;
 
     return (
-        <div className="container py-4">
-            <h1 className="h3 mb-4">Administração — Plataformas</h1>
+        <div>
+            <header className="rg-cabecalho-pagina">
+                <div>
+                    <h1 className="h3 rg-titulo-pagina">Administração — Plataformas</h1>
+                    <p className="rg-subtitulo-pagina">
+                        Cadastre e mantenha os consoles e sistemas suportados pela loja.
+                    </p>
+                </div>
+                <span className="rg-badge rg-badge-ativo">
+                    {plataformas.length} cadastrada(s)
+                </span>
+            </header>
 
             <div className="row g-4">
                 <div className="col-12 col-lg-4">
-                    <div className="card shadow-sm">
-                        <div className="card-body">
-                            <h2 className="h5 mb-3">
-                                {editandoId ? `Editar plataforma #${editandoId}` : "Nova plataforma"}
-                            </h2>
+                    <div className="rg-painel">
+                        <h2
+                            className="h5 mb-3 text-white"
+                            style={{ fontFamily: "var(--rg-fonte-titulo)" }}
+                        >
+                            {editandoId ? `Editar plataforma #${editandoId}` : "Nova plataforma"}
+                        </h2>
 
-                            {aviso && (
-                                <div className="alert alert-success py-2" role="alert">
-                                    {aviso}
-                                </div>
-                            )}
+                        {aviso && (
+                            <div className="rg-alerta rg-alerta-sucesso py-2 mb-3" role="alert">
+                                {aviso}
+                            </div>
+                        )}
 
-                            {erroForm && (
-                                <div className="alert alert-danger py-2" role="alert">
-                                    {erroForm}
-                                </div>
-                            )}
+                        {erroForm && (
+                            <div className="rg-alerta rg-alerta-erro py-2 mb-3" role="alert">
+                                {erroForm}
+                            </div>
+                        )}
 
-                            <form onSubmit={handleSubmit} noValidate>
-                                <div className="mb-3">
-                                    <label htmlFor="plat-nome" className="form-label">
-                                        Nome
-                                    </label>
-                                    <input
-                                        id="plat-nome"
-                                        type="text"
-                                        className={`form-control ${erroNome ? "is-invalid" : ""}`}
-                                        value={form.nome}
-                                        onChange={(e) => setForm({ ...form, nome: e.target.value })}
-                                        disabled={salvando}
-                                    />
-                                    {erroNome && <div className="invalid-feedback">{erroNome}</div>}
-                                </div>
+                        <form onSubmit={handleSubmit} noValidate>
+                            <div className="mb-3">
+                                <label htmlFor="plat-nome" className="form-label">
+                                    Nome
+                                </label>
+                                <input
+                                    id="plat-nome"
+                                    type="text"
+                                    className={`form-control ${erroNome ? "is-invalid" : ""}`}
+                                    value={form.nome}
+                                    onChange={(e) => setForm({ ...form, nome: e.target.value })}
+                                    disabled={salvando}
+                                />
+                                {erroNome && <div className="invalid-feedback">{erroNome}</div>}
+                            </div>
 
-                                <div className="mb-3">
-                                    <label htmlFor="plat-fabricante" className="form-label">
-                                        Fabricante
-                                    </label>
-                                    <input
-                                        id="plat-fabricante"
-                                        type="text"
-                                        className={`form-control ${erroFabricante ? "is-invalid" : ""}`}
-                                        value={form.fabricante}
-                                        onChange={(e) => setForm({ ...form, fabricante: e.target.value })}
-                                        disabled={salvando}
-                                    />
-                                    {erroFabricante && (
-                                        <div className="invalid-feedback">{erroFabricante}</div>
-                                    )}
-                                </div>
+                            <div className="mb-3">
+                                <label htmlFor="plat-fabricante" className="form-label">
+                                    Fabricante
+                                </label>
+                                <input
+                                    id="plat-fabricante"
+                                    type="text"
+                                    className={`form-control ${erroFabricante ? "is-invalid" : ""}`}
+                                    value={form.fabricante}
+                                    onChange={(e) => setForm({ ...form, fabricante: e.target.value })}
+                                    disabled={salvando}
+                                />
+                                {erroFabricante && (
+                                    <div className="invalid-feedback">{erroFabricante}</div>
+                                )}
+                            </div>
 
-                                <div className="mb-3">
-                                    <label htmlFor="plat-ano" className="form-label">
-                                        Ano de lançamento
-                                    </label>
-                                    <input
-                                        id="plat-ano"
-                                        type="number"
-                                        className={`form-control ${erroAno ? "is-invalid" : ""}`}
-                                        value={form.anoLancamento}
-                                        onChange={(e) => setForm({ ...form, anoLancamento: e.target.value })}
-                                        disabled={salvando}
-                                    />
-                                    {erroAno && <div className="invalid-feedback">{erroAno}</div>}
-                                </div>
+                            <div className="mb-3">
+                                <label htmlFor="plat-ano" className="form-label">
+                                    Ano de lançamento
+                                </label>
+                                <input
+                                    id="plat-ano"
+                                    type="number"
+                                    className={`form-control ${erroAno ? "is-invalid" : ""}`}
+                                    value={form.anoLancamento}
+                                    onChange={(e) => setForm({ ...form, anoLancamento: e.target.value })}
+                                    disabled={salvando}
+                                />
+                                {erroAno && <div className="invalid-feedback">{erroAno}</div>}
+                            </div>
 
-                                <div className="d-flex gap-2">
+                            <div className="d-flex gap-2">
+                                <button
+                                    type="submit"
+                                    className="btn rg-btn-primario"
+                                    disabled={salvando}
+                                >
+                                    {salvando ? "Salvando..." : editandoId ? "Salvar" : "Incluir"}
+                                </button>
+                                {editandoId && (
                                     <button
-                                        type="submit"
-                                        className="btn btn-primary"
+                                        type="button"
+                                        className="btn rg-btn-contorno"
+                                        onClick={cancelarEdicao}
                                         disabled={salvando}
                                     >
-                                        {salvando ? "Salvando..." : editandoId ? "Salvar" : "Incluir"}
+                                        Cancelar
                                     </button>
-                                    {editandoId && (
-                                        <button
-                                            type="button"
-                                            className="btn btn-outline-secondary"
-                                            onClick={cancelarEdicao}
-                                            disabled={salvando}
-                                        >
-                                            Cancelar
-                                        </button>
-                                    )}
-                                </div>
-                            </form>
-                        </div>
+                                )}
+                            </div>
+                        </form>
                     </div>
                 </div>
 
                 <div className="col-12 col-lg-8">
-                    <div className="card shadow-sm">
-                        <div className="card-body">
-                            <h2 className="h5 mb-3">Plataformas cadastradas</h2>
+                    <div className="rg-painel">
+                        <h2
+                            className="h5 mb-3 text-white"
+                            style={{ fontFamily: "var(--rg-fonte-titulo)" }}
+                        >
+                            Plataformas cadastradas
+                        </h2>
 
-                            {carregando && <p className="text-muted">Carregando plataformas...</p>}
+                        {carregando && <Carregando mensagem="Carregando plataformas..." />}
 
-                            {!carregando && erroCarga && (
-                                <div className="alert alert-danger">{erroCarga}</div>
-                            )}
+                        {!carregando && erroCarga && <MensagemErro mensagem={erroCarga} />}
 
-                            {!carregando && !erroCarga && plataformas.length === 0 && (
-                                <p className="text-muted mb-0">Nenhuma plataforma cadastrada.</p>
-                            )}
+                        {!carregando && !erroCarga && plataformas.length === 0 && (
+                            <EstadoVazio mensagem="Nenhuma plataforma cadastrada." />
+                        )}
 
-                            {!carregando && !erroCarga && plataformas.length > 0 && (
-                                <div className="table-responsive">
-                                    <table className="table table-striped align-middle mb-0">
-                                        <thead>
+                        {!carregando && !erroCarga && plataformas.length > 0 && (
+                            <div className="table-responsive">
+                                <table className="table rg-tabela table-striped align-middle mb-0">
+                                    <thead>
                                         <tr>
                                             <th>Nome</th>
                                             <th>Fabricante</th>
                                             <th>Ano</th>
                                             <th className="text-end">Ações</th>
                                         </tr>
-                                        </thead>
-                                        <tbody>
+                                    </thead>
+                                    <tbody>
                                         {plataformas.map((item) => (
                                             <tr key={item.id}>
-                                                <td>{item.nome}</td>
+                                                <td className="fw-semibold text-white">{item.nome}</td>
                                                 <td>{item.fabricante}</td>
                                                 <td>{item.anoLancamento}</td>
                                                 <td className="text-end text-nowrap">
                                                     <button
                                                         type="button"
-                                                        className="btn btn-sm btn-outline-primary me-2"
+                                                        className="btn btn-sm rg-btn-contorno me-2"
                                                         onClick={() => iniciarEdicao(item)}
                                                     >
                                                         Editar
                                                     </button>
                                                     <button
                                                         type="button"
-                                                        className="btn btn-sm btn-outline-danger"
+                                                        className="btn btn-sm rg-btn-alerta"
                                                         onClick={() => handleExcluir(item)}
                                                     >
                                                         Excluir
@@ -254,11 +268,10 @@ export default function Plataforma() {
                                                 </td>
                                             </tr>
                                         ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            )}
-                        </div>
+                                    </tbody>
+                                </table>
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>

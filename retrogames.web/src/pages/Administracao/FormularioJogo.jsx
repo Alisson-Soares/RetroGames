@@ -7,6 +7,7 @@ import {
     jogoApi,
     plataformaApi,
 } from "../../api/servicos";
+import { Carregando } from "../../components/MensagensEstado";
 
 const ESTADO_INICIAL = {
     nome: "",
@@ -143,32 +144,36 @@ export default function FormularioJogo() {
         }
     }
 
-    const campoErro = (chave) => errosCampos[chave] || errosCampos[chave.charAt(0).toUpperCase() + chave.slice(1)];
+    const campoErro = (chave) =>
+        errosCampos[chave] || errosCampos[chave.charAt(0).toUpperCase() + chave.slice(1)];
 
     if (carregandoDados) {
-        return (
-            <div className="container py-4">
-                <p className="text-muted">Carregando formulário...</p>
-            </div>
-        );
+        return <Carregando mensagem="Carregando formulário..." />;
     }
 
     return (
-        <div className="container py-4" style={{ maxWidth: 760 }}>
-            <div className="d-flex justify-content-between align-items-center mb-4">
-                <h1 className="h3 mb-0">{ehEdicao ? `Editar jogo #${id}` : "Novo jogo"}</h1>
-                <Link className="btn btn-outline-secondary btn-sm" to="/admin/jogos">
+        <div style={{ maxWidth: 800 }} className="mx-auto">
+            <header className="rg-cabecalho-pagina">
+                <div>
+                    <h1 className="h3 rg-titulo-pagina">
+                        {ehEdicao ? `Editar jogo #${id}` : "Novo jogo"}
+                    </h1>
+                    <p className="rg-subtitulo-pagina">
+                        Preencha os atributos técnicos e comerciais do título.
+                    </p>
+                </div>
+                <Link className="btn rg-btn-contorno btn-sm" to="/admin/jogos">
                     Voltar à lista
                 </Link>
-            </div>
+            </header>
 
             {erroGeral && (
-                <div className="alert alert-danger" role="alert">
+                <div className="rg-alerta rg-alerta-erro mb-3" role="alert">
                     {erroGeral}
                 </div>
             )}
 
-            <form onSubmit={handleSubmit} noValidate>
+            <form onSubmit={handleSubmit} className="rg-painel" noValidate>
                 <div className="mb-3">
                     <label htmlFor="jogo-nome" className="form-label">
                         Nome
@@ -328,10 +333,10 @@ export default function FormularioJogo() {
                 </div>
 
                 <div className="d-flex gap-2">
-                    <button type="submit" className="btn btn-primary" disabled={salvando}>
+                    <button type="submit" className="btn rg-btn-primario px-4" disabled={salvando}>
                         {salvando ? "Salvando..." : "Salvar"}
                     </button>
-                    <Link className="btn btn-outline-secondary" to="/admin/jogos">
+                    <Link className="btn rg-btn-contorno" to="/admin/jogos">
                         Cancelar
                     </Link>
                 </div>

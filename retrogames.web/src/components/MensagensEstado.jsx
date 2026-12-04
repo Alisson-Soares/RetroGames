@@ -1,7 +1,14 @@
 export function Carregando({ mensagem = "Carregando..." }) {
     return (
-        <div className="d-flex align-items-center gap-2 my-4" role="status">
-            <div className="spinner-border spinner-border-sm" aria-hidden="true" />
+        <div
+            className="rg-alerta d-flex align-items-center gap-3 my-4"
+            role="status"
+        >
+            <div
+                className="spinner-border spinner-border-sm"
+                style={{ color: "var(--rg-menta)" }}
+                aria-hidden="true"
+            />
             <span>{mensagem}</span>
         </div>
     );
@@ -9,12 +16,15 @@ export function Carregando({ mensagem = "Carregando..." }) {
 
 export function MensagemErro({ mensagem, aoTentarNovamente }) {
     return (
-        <div className="alert alert-danger my-4" role="alert">
-            <div>{mensagem}</div>
+        <div className="rg-alerta rg-alerta-erro my-4" role="alert">
+            <div className="d-flex align-items-start gap-2">
+                <span className="rg-badge" aria-hidden="true">!</span>
+                <div>{mensagem}</div>
+            </div>
             {aoTentarNovamente && (
                 <button
                     type="button"
-                    className="btn btn-outline-danger btn-sm mt-2"
+                    className="btn rg-btn-alerta btn-sm mt-3"
                     onClick={aoTentarNovamente}
                 >
                     Tentar novamente
@@ -26,7 +36,7 @@ export function MensagemErro({ mensagem, aoTentarNovamente }) {
 
 export function EstadoVazio({ mensagem = "Nenhum registro encontrado." }) {
     return (
-        <div className="alert alert-secondary my-4" role="status">
+        <div className="rg-alerta rg-alerta-neutro my-4" role="status">
             {mensagem}
         </div>
     );

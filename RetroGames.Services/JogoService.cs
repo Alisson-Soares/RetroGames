@@ -28,19 +28,19 @@ public class JogoService : IJogoService
         var paginaValida = pagina < 1 ? 1 : pagina;
         var tamanhoValido = tamanhoPagina < 1 ? 10 : tamanhoPagina;
 
-        List<int>? idsFiltrados = null;
+        List<int>? idsJogosFiltrados = null;
         if (idsGeneros != null && idsGeneros.Count > 0)
         {
             var idsUnicos = idsGeneros.Distinct().ToList();
             var vinculos = await _repositorio.JogoGenero.ListarTodosAsync();
 
-            idsFiltrados = vinculos
+            idsJogosFiltrados = vinculos
                 .Where(v => idsUnicos.Contains(v.IdGenero))
                 .Select(v => v.IdJogo)
                 .Distinct()
                 .ToList();
 
-            if (idsFiltrados.Count == 0)
+            if (idsJogosFiltrados.Count == 0)
             {
                 return (new List<JogoDetalhe>(), 0);
             }
@@ -49,7 +49,7 @@ public class JogoService : IJogoService
         var (jogos, total) = await _repositorio.Jogo.ListarAsync(
             busca,
             idPlataforma,
-            idsFiltrados,
+            idsJogosFiltrados,
             paginaValida,
             tamanhoValido,
             incluirInativos);

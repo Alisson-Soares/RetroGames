@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAutenticacao } from "../hooks/useAutenticacao";
+import { Carregando } from "./MensagensEstado";
 
 export default function RotaProtegida({ somenteAdministrador = false }) {
     const { carregando, estaAutenticado, ehAdministrador } = useAutenticacao();
@@ -7,8 +8,8 @@ export default function RotaProtegida({ somenteAdministrador = false }) {
 
     if (carregando) {
         return (
-            <div className="container py-5 text-center">
-                <p className="text-muted mb-0">Verificando sessão...</p>
+            <div className="py-4">
+                <Carregando mensagem="Verificando sessão..." />
             </div>
         );
     }

@@ -41,17 +41,24 @@ public class JogoRepository : RepositoryBase, IJogoRepository
             AdicionarParametro(comando, "@idPlataforma", idPlataforma.Value);
         }
 
-        if (idsGeneros != null && idsGeneros.Count > 0)
+        if (idsGeneros != null)
         {
-            var parametros = new List<string>();
-            for (var i = 0; i < idsGeneros.Count; i++)
+            if (idsGeneros.Count == 0)
             {
-                var nomeParam = $"@gen{i}";
-                parametros.Add(nomeParam);
-                AdicionarParametro(comando, nomeParam, idsGeneros[i]);
+                sqlWhere.Append(" AND 1 = 0");
             }
+            else
+            {
+                var parametros = new List<string>();
+                for (var i = 0; i < idsGeneros.Count; i++)
+                {
+                    var nomeParam = $"@jogoId{i}";
+                    parametros.Add(nomeParam);
+                    AdicionarParametro(comando, nomeParam, idsGeneros[i]);
+                }
 
-            sqlWhere.Append($" AND co_seq_jogo IN (SELECT co_jogo FROM tb_jogo_genero WHERE co_genero IN ({string.Join(", ", parametros)}))");
+                sqlWhere.Append($" AND co_seq_jogo IN ({string.Join(", ", parametros)})");
+            }
         }
 
         comando.CommandText = "SELECT COUNT(*) FROM tb_jogo" + sqlWhere;

@@ -127,3 +127,49 @@ export async function desativarJogo(id) {
 
   return extrairData(res, "Erro ao desativar jogo.");
 }
+
+export async function cadastrarCliente({ nome, email, senha }) {
+  const res = await fetch(`${API_URL}/api/Autenticacao/cadastrar`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ nome, email, senha }),
+  });
+
+  const payload = await res.json().catch(() => ({}));
+  if (!res.ok || (payload.responseCode && payload.responseCode !== 0)) {
+    throw new Error(payload.errorMessage || payload.mensagem || "Erro ao cadastrar cliente.");
+  }
+
+  return payload.data ?? payload;
+}
+
+export async function criarPedido(itens) {
+  const res = await fetch(`${API_URL}/api/Pedido`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ itens }),
+  });
+
+  const payload = await res.json().catch(() => ({}));
+  if (!res.ok || (payload.responseCode && payload.responseCode !== 0)) {
+    throw new Error(payload.errorMessage || payload.mensagem || "Erro ao finalizar compra.");
+  }
+
+  return payload.data ?? payload;
+}
+
+export async function listarMeusPedidos() {
+  const res = await fetch(`${API_URL}/api/Pedido/meus`, {
+    credentials: "include",
+  });
+
+  const payload = await res.json().catch(() => ({}));
+  if (!res.ok || (payload.responseCode && payload.responseCode !== 0)) {
+    throw new Error(payload.errorMessage || payload.mensagem || "Erro ao carregar seus pedidos.");
+  }
+
+  const dados = payload.data ?? payload;
+  return Array.isArray(dados) ? dados : dados.itens || [];
+}
