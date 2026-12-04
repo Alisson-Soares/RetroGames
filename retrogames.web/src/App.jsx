@@ -252,6 +252,9 @@ export default function App() {
     }
 
     const totalPaginas = Math.max(1, Math.ceil(total / tamanhoPagina));
+    const generosDetalhe = jogoDetalhe
+        ? (jogoDetalhe.nomesGeneros ?? jogoDetalhe.generos?.map((g) => g.nome) ?? [])
+        : [];
 
     return (
         <main style={{ maxWidth: 960, margin: "2rem auto", fontFamily: "sans-serif", padding: "0 1rem" }}>
@@ -260,9 +263,9 @@ export default function App() {
 
                 {usuarioLogado ? (
                     <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <span>
-              Logado como <strong>{usuarioLogado.nome}</strong> ({usuarioLogado.perfil})
-            </span>
+                        <span>
+                            Logado como <strong>{usuarioLogado.nome}</strong> ({usuarioLogado.perfil})
+                        </span>
                         <button type="button" onClick={handleLogout}>
                             Sair
                         </button>
@@ -413,14 +416,14 @@ export default function App() {
                     </div>
                     <p>{jogoDetalhe.descricao || "Sem descrição cadastrada."}</p>
                     <p>
-                        <strong>Plataforma:</strong> {jogoDetalhe.nomePlataforma} ({jogoDetalhe.anoLancamento}) |{" "}
-                        <strong>Condição:</strong> {jogoDetalhe.descricaoCondicao}
+                        <strong>Plataforma:</strong> {jogoDetalhe.nomePlataforma || "—"} ({jogoDetalhe.anoLancamento}) |{" "}
+                        <strong>Condição:</strong> {jogoDetalhe.descricaoCondicao || "—"}
                     </p>
                     <p>
                         <strong>Preço:</strong> R$ {Number(jogoDetalhe.preco).toFixed(2)} | <strong>Estoque:</strong> {jogoDetalhe.estoque}
                     </p>
                     <p>
-                        <strong>Gêneros:</strong> {(jogoDetalhe.nomesGeneros || []).join(", ") || "—"}
+                        <strong>Gêneros:</strong> {generosDetalhe.join(", ") || "—"}
                     </p>
                 </section>
             )}
