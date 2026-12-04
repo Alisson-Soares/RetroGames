@@ -54,4 +54,28 @@ public class AutenticacaoService : IAutenticacaoService
 
         await _repositorio.Usuario.InserirAsync(admin);
     }
+
+    // Em RetroGames.Services/AutenticacaoService.cs
+    public async Task<Usuario> CadastrarClienteAsync(string nome, string email, string senha)
+    {
+        var nomeLimpo = (nome ?? string.Empty).Trim();
+        var emailLimpo = (email ?? string.Empty).Trim();
+
+        var existente = await _repositorio.Usuario.BuscarPorEmailAsync(emailLimpo);
+        if (existente != null)
+            throw new BusinessRuleException(BusinessErrors.EmailJaCadastrado);
+
+        var usuario = new Usuario
+        {
+            Nome = nomeLimpo,
+            Email = emailLimpo,
+            Ativo = true,
+            IdPerfil = PerfilIds.Cliente
+        };
+
+        usuario.SenhaHash = _passwordHasher.HashPassword(usuario, senha);
+        usuario.Id = await _repositorio.Usuario.InserirAsync(usuario);
+
+        return usuario;
+    }
 }

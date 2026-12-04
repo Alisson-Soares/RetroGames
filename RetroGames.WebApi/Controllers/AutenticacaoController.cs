@@ -113,4 +113,30 @@ public class AutenticacaoController : ControllerBase
             }
         });
     }
+
+    [HttpPost("cadastrar")]
+    [AllowAnonymous]
+    public async Task<ActionResult<RetroGamesResponseApiModel<object>>> Cadastrar(
+        [FromBody] CadastrarUsuarioRequestApiModel request)
+    {
+        var usuario = await _autenticacaoService.CadastrarClienteAsync(
+            request.Nome,
+            request.Email,
+            request.Senha);
+
+        // Se o seu controller usa ClaimsIdentity + HttpContext.SignInAsync para emitir o cookie retrogames.sessao,
+        // chame o mesmo helper de login aqui passando `usuario`.
+
+        return Ok(new RetroGamesResponseApiModel<object>
+        {
+            ResponseCode = ResponseCodes.SUCESSO,
+            Data = new
+            {
+                id = usuario.Id,
+                nome = usuario.Nome,
+                email = usuario.Email,
+                perfil = "Cliente"
+            }
+        });
+    }
 }

@@ -17,4 +17,14 @@ public static class BusinessErrors
     public static readonly (int Code, string Message) JogoEstoqueInvalido = (18, "O estoque do jogo não pode ser negativo.");
     public static readonly (int Code, string Message) PlataformaNaoEncontrada = PlataformaInexistente;
     public static readonly (int Code, string Message) JogoNaoEncontrado = JogoInexistente;
+
+    // Módulo de Compras (106 a 113)
+    public static readonly (int Code, string Message) EmailJaCadastrado = (106, "Já existe um usuário cadastrado com este e-mail.");
+    public static readonly (int Code, string Message) GeneroDuplicado = (107, "Já existe um gênero cadastrado com este nome.");
+    public static readonly (int Code, string Message) GeneroPossuiJogos = (108, "Não é possível excluir um gênero vinculado a jogos.");
+    public static readonly (int Code, string Message) PedidoNaoEncontrado = (109, "O pedido informado não foi encontrado.");
+    public static readonly (int Code, string Message) JogoIndisponivelCompra = (110, "Um ou mais jogos não estão disponíveis ou possuem estoque insuficiente.");
+    public static readonly (int Code, string Message) CarrinhoVazioOuQuantidadeInvalida = (111, "O carrinho está vazio ou contém quantidade inválida (permitido de 1 a 10).");
+    public static readonly (int Code, string Message) TransicaoSituacaoPedidoInvalida = (112, "A transição de situação do pedido não é permitida.");
+    public static readonly (int Code, string Message) AcessoPedidoNegado = (113, "Você não tem permissão para acessar este pedido.");
 }

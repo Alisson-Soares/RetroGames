@@ -51,6 +51,7 @@ public class JogoServiceTests
         public IGeneroRepository Genero => null!;
         public ICondicaoJogoRepository CondicaoJogo => null!;
         public IUsuarioRepository Usuario { get; } = new FakeUsuarioRepository();
+        public IPedidoRepository Pedido => null!;
     }
 
     [Fact]
